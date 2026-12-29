@@ -8,20 +8,46 @@
 
 /* Begin PBXBuildFile section */
 		02B90D4992969319F484E597 /* Gertie in Frameworks */ = {isa = PBXBuildFile; productRef = DCDD9894BB31860850A1F257 /* Gertie */; };
+		05D81F6A67BCC5E00E79BE7A /* Stage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDDF5BDAA115181E8D0E024B /* Stage.swift */; };
 		0E0BD58FA5324DB4B886B446 /* Broken in Resources */ = {isa = PBXBuildFile; fileRef = EE35CCFDC0429D97A4DCE64D /* Broken */; };
 		383F382A176FB335CD926DB2 /* SampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A45D09271D0D16F360B003F1 /* SampleApp.swift */; };
+		54A764EC79FF3BE8F370A9E4 /* ViewTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 36E758FC02DA5A39812275CA /* ViewTests.swift */; };
 		560AAD9FDF12AE5987BD1B3D /* Examples in Resources */ = {isa = PBXBuildFile; fileRef = CFFA22D300CEC6A3F9C07B7B /* Examples */; };
+		88D31EE0B0775D3BC93AEDAC /* Gertie in Frameworks */ = {isa = PBXBuildFile; productRef = 7A196B2263C1FB8A603E5AA6 /* Gertie */; };
+		9B344FC387C538914EED9460 /* films.json in Resources */ = {isa = PBXBuildFile; fileRef = 4D66A25634C4F0D55819CCAA /* films.json */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		CAFEC79226410121CB14A1BB /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F93A70792C2B29D1741C067E /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 86DEF5F49F7060955CBADF33;
+			remoteInfo = GertieSample;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		08F74F7F2FF335022BA8DA19 /* ViewTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = ViewTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		36E758FC02DA5A39812275CA /* ViewTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewTests.swift; sourceTree = "<group>"; };
 		3910E0D11CD88AF680B92DE9 /* gertie */ = {isa = PBXFileReference; lastKnownFileType = folder; name = gertie; path = ../..; sourceTree = SOURCE_ROOT; };
 		3D492B87341041F4E98E8238 /* GertieSample.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = GertieSample.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4D66A25634C4F0D55819CCAA /* films.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = films.json; sourceTree = "<group>"; };
 		A45D09271D0D16F360B003F1 /* SampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleApp.swift; sourceTree = "<group>"; };
+		BDDF5BDAA115181E8D0E024B /* Stage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage.swift; sourceTree = "<group>"; };
 		CFFA22D300CEC6A3F9C07B7B /* Examples */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Examples; path = ../../films/files; sourceTree = SOURCE_ROOT; };
 		EE35CCFDC0429D97A4DCE64D /* Broken */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Broken; path = ../Tests/GertieTests/Films; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		2D9413E43F9FA24EAF6A786E /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				88D31EE0B0775D3BC93AEDAC /* Gertie in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		9FE1098781507AD071595C1E /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -33,10 +59,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		4750AB700B050173156954A3 /* ViewTests */ = {
+			isa = PBXGroup;
+			children = (
+				36E758FC02DA5A39812275CA /* ViewTests.swift */,
+			);
+			name = ViewTests;
+			path = ../Tests/ViewTests;
+			sourceTree = "<group>";
+		};
 		57DFEE9788F27977FF0E2ADB /* Sources */ = {
 			isa = PBXGroup;
 			children = (
 				A45D09271D0D16F360B003F1 /* SampleApp.swift */,
+				BDDF5BDAA115181E8D0E024B /* Stage.swift */,
 			);
 			path = Sources;
 			sourceTree = "<group>";
@@ -46,8 +82,10 @@
 			children = (
 				EE35CCFDC0429D97A4DCE64D /* Broken */,
 				CFFA22D300CEC6A3F9C07B7B /* Examples */,
+				DA0070257673C0E4F0910EBF /* films */,
 				8AB4D984FDAF21DCD1DB45F5 /* Packages */,
 				57DFEE9788F27977FF0E2ADB /* Sources */,
+				4750AB700B050173156954A3 /* ViewTests */,
 				B1B64C8F0066DC66C83D865A /* Products */,
 			);
 			sourceTree = "<group>";
@@ -64,13 +102,43 @@
 			isa = PBXGroup;
 			children = (
 				3D492B87341041F4E98E8238 /* GertieSample.app */,
+				08F74F7F2FF335022BA8DA19 /* ViewTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		DA0070257673C0E4F0910EBF /* films */ = {
+			isa = PBXGroup;
+			children = (
+				4D66A25634C4F0D55819CCAA /* films.json */,
+			);
+			name = films;
+			path = ../../films;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		194DF02CAA797C25AE386F5E /* ViewTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 43541BF62572BB05DC2B476B /* Build configuration list for PBXNativeTarget "ViewTests" */;
+			buildPhases = (
+				D62B402FCE7850A08FF1B60E /* Sources */,
+				2D9413E43F9FA24EAF6A786E /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				9E09AB7BDE8934A5FEDE51D8 /* PBXTargetDependency */,
+			);
+			name = ViewTests;
+			packageProductDependencies = (
+				7A196B2263C1FB8A603E5AA6 /* Gertie */,
+			);
+			productName = ViewTests;
+			productReference = 08F74F7F2FF335022BA8DA19 /* ViewTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		86DEF5F49F7060955CBADF33 /* GertieSample */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = B1702DC6ACD4D76C3181C5D8 /* Build configuration list for PBXNativeTarget "GertieSample" */;
@@ -118,6 +186,7 @@
 			projectRoot = "";
 			targets = (
 				86DEF5F49F7060955CBADF33 /* GertieSample */,
+				194DF02CAA797C25AE386F5E /* ViewTests */,
 			);
 		};
 /* End PBXProject section */
@@ -129,6 +198,7 @@
 			files = (
 				0E0BD58FA5324DB4B886B446 /* Broken in Resources */,
 				560AAD9FDF12AE5987BD1B3D /* Examples in Resources */,
+				9B344FC387C538914EED9460 /* films.json in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -140,10 +210,27 @@
 			buildActionMask = 2147483647;
 			files = (
 				383F382A176FB335CD926DB2 /* SampleApp.swift in Sources */,
+				05D81F6A67BCC5E00E79BE7A /* Stage.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		D62B402FCE7850A08FF1B60E /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				54A764EC79FF3BE8F370A9E4 /* ViewTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		9E09AB7BDE8934A5FEDE51D8 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 86DEF5F49F7060955CBADF33 /* GertieSample */;
+			targetProxy = CAFEC79226410121CB14A1BB /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		4207BDBA9ACE51489CFDF66E /* Release */ = {
@@ -180,6 +267,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
 				ENABLE_NS_ASSERTIONS = NO;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -191,14 +279,16 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 2.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = iphoneos;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
 			};
 			name = Release;
 		};
@@ -236,6 +326,7 @@
 				CLANG_WARN_UNREACHABLE_CODE = YES;
 				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
 				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
 				ENABLE_TESTABILITY = YES;
@@ -253,7 +344,9 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MARKETING_VERSION = 2.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -261,7 +354,23 @@
 				SDKROOT = iphoneos;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
-				SWIFT_VERSION = 5.0;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		72270EA1F8F83B4E0B5D67A5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.gertie.sample.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GertieSample.app/GertieSample";
 			};
 			name = Debug;
 		};
@@ -270,8 +379,6 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Gertie;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -279,21 +386,33 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.gertie.sample;
 				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Debug;
+		};
+		F91501B5CBDBE1887CBA247A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = dev.gertie.sample.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/GertieSample.app/GertieSample";
+			};
+			name = Release;
 		};
 		FB77AB55720DE88DDB581551 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
-				CURRENT_PROJECT_VERSION = 1;
-				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = Gertie;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
@@ -301,10 +420,8 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = dev.gertie.sample;
 				SDKROOT = iphoneos;
-				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
 			};
 			name = Release;
@@ -312,6 +429,15 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		43541BF62572BB05DC2B476B /* Build configuration list for PBXNativeTarget "ViewTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				72270EA1F8F83B4E0B5D67A5 /* Debug */,
+				F91501B5CBDBE1887CBA247A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		4778CA671CFF432D3AB9FEC2 /* Build configuration list for PBXProject "GertieSample" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -340,6 +466,10 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		7A196B2263C1FB8A603E5AA6 /* Gertie */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Gertie;
+		};
 		DCDD9894BB31860850A1F257 /* Gertie */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = Gertie;

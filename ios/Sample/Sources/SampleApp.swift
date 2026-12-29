@@ -1,70 +1,90 @@
 import Gertie
 import SwiftUI
 
-@main struct SampleApp: App { var body: some Scene { WindowGroup { Page() } } }
+@main struct SampleApp: App {
+    var body: some Scene { WindowGroup { NavigationStack { Shelf() } } }
+}
 
-/// One screen: a film at the top of a page that scrolls, on a background of your choice.
-struct Page: View {
-    private static let films: [(file: String?, name: String)] = [("files/gertie", "Gertie"), ("files/koi", "Koi"), ("files/rain-evening", "Rain"), ("files/rain-dawn", "Rain, dawn"), ("files/glass", "Lenses"), ("Films/plain", "Plain video"), ("Films/newer", "Newer version"), ("Films/cut-off", "Damaged file"), (nil, "Off")]
-    private static let grounds: [(name: String, colors: [Color])] = [("Dark", [Color(white: 0.09), Color(white: 0.09)]), ("White", [.white, .white]), ("Blue", [Color(red: 0.07, green: 0.23, blue: 0.48), Color(red: 0.30, green: 0.53, blue: 0.88)]), ("Plum", [Color(red: 0.36, green: 0.16, blue: 0.53), Color(red: 0.88, green: 0.48, blue: 0.37)])]
-    @State private var film: GertieFilm?
-    @State private var note = ""
-    @State private var ground = 0
-    @State private var asked = 0
-    @State private var scrolledAway = false
+/// One line of films.json. It has more fields, for the web page and the tool; the player needs none of them
+struct Entry: Decodable, Identifiable, Hashable {
+    let id: String, title: String, file: String, note: String?
+    var url: URL? { Bundle.main.url(forResource: file, withExtension: nil) }
 
+    static let films: [Entry] = {
+        struct Index: Decodable { let films: [Entry] }
+        guard let u = Bundle.main.url(forResource: "films", withExtension: "json"), let d = try? Data(contentsOf: u) else { return [] }
+        return (try? JSONDecoder().decode(Index.self, from: d))?.films ?? []
+    }()
+    /// From the tests of the library: what happens with files that are not as they should be
+    static let odd = [
+        Entry(id: "plain", title: "Plain video", file: "Films/plain.mp4", note: "No timeline inside: all of it repeats"),
+        Entry(id: "steps", title: "Test strip", file: "Films/steps.mp4", note: "Every picture a little brighter than the last"),
+        Entry(id: "newer", title: "From the future", file: "Films/newer.mp4", note: "Made for a later version, so it is refused"),
+        Entry(id: "cut-off", title: "Half a file", file: "Films/cut-off.mp4", note: "A download that broke off, so it is refused"),
+    ]
+}
+
+/// The list
+struct Shelf: View {
     var body: some View {
-        VStack(spacing: 0) {
-            GeometryReader { screen in
-                ScrollView {
-                    VStack(spacing: 12) {
-                        ZStack(alignment: .topLeading) {
-                            // scrolled away: the film rests
-                            GertieFilmView(film, isActive: !scrolledAway)
-                                .aspectRatio(film.map { CGFloat($0.poster.width) / CGFloat($0.poster.height) } ?? 1.95, contentMode: .fit)
-                                .background(GeometryReader { g in Color.clear.onChange(of: g.frame(in: .global).maxY <= 0) { scrolledAway = $0 } })
-                            Text("Good morning").font(.system(size: 28, weight: .semibold)).foregroundColor(ink).padding(.leading, 20).padding(.top, screen.safeAreaInsets.top + 8)
-                        }
-                        ForEach(0..<12, id: \.self) { _ in RoundedRectangle(cornerRadius: 12).fill(Color.gray.opacity(0.25)).frame(height: 64).padding(.horizontal, 16) }
-                    }
-                }
-                .clearTop()
-                .ignoresSafeArea(edges: .top)
-                .background(LinearGradient(colors: Self.grounds[ground].colors, startPoint: .top, endPoint: .bottom).ignoresSafeArea())
-            }
-            VStack(alignment: .leading, spacing: 8) {
-                Text(report).font(.footnote).foregroundColor(Color(white: 0.75)).frame(maxWidth: .infinity, minHeight: 54, alignment: .topLeading).padding(.horizontal, 16)
-                row(Self.films.map(\.name)) { show(Self.films[$0].file) }
-                row(Self.grounds.map(\.name)) { ground = $0 }
-            }
-            .padding(.vertical, 12).background(Color(white: 0.07).ignoresSafeArea())
+        List {
+            Section {
+                NavigationLink { Sending() } label: { Label("Sending photos", systemImage: "paperplane") }
+                NavigationLink { Wall() } label: { Label("All at once", systemImage: "square.grid.2x2") }
+            } header: { Text("In use") }
+            Section("Films") { ForEach(Entry.films) { Row(entry: $0) } }
+            Section("Odd files") { ForEach(Entry.odd) { Row(entry: $0) } }
         }
-        .onAppear { show("files/gertie") }
-    }
-
-    /// If a film is not good, the one on the screen stays
-    private func show(_ file: String?) {
-        asked += 1; let me = asked; note = ""
-        guard let file, let url = Bundle.main.url(forResource: file, withExtension: "mp4") else { film = nil; return }
-        Task { do { let f = try await GertieFilm.open(url); if me == asked { film = f } } catch { if me == asked { note = "\(url.lastPathComponent) was refused: \(error). The film before stays" } } }
-    }
-    /// Text on a film without see-through parts takes the colour the film asks for. On the others it follows the app
-    private var ink: Color {
-        guard let film, film.tag?.mask == nil || film.url.lastPathComponent.hasPrefix("rain") || film.url.lastPathComponent.hasPrefix("glass") else { return ground == 1 ? .black : .white }
-        return film.ink == .light ? .white : .black
-    }
-    private var report: String {
-        guard let film else { return "No film. " + note }
-        let name = film.url.lastPathComponent
-        guard let t = film.tag else { return "\(name): no tag, a plain video. All of it repeats. " + note }
-        return "\(name): tag found. " + (t.intro.map { "Once \($0.lowerBound) to \($0.upperBound - 1). " } ?? "") + (t.loop.map { "Repeats \($0.lowerBound) to \($0.upperBound - 1). " } ?? "Stays on the last picture. ") + note
-    }
-    private func row(_ names: [String], tap: @escaping (Int) -> Void) -> some View {
-        ScrollView(.horizontal, showsIndicators: false) { HStack(spacing: 8) { ForEach(names.indices, id: \.self) { i in Button(names[i]) { tap(i) }.font(.system(size: 15)).foregroundColor(.white).padding(.horizontal, 14).frame(height: 44).background(RoundedRectangle(cornerRadius: 10).fill(Color(white: 0.18))) } }.padding(.horizontal, 16) }
+        .navigationTitle("Gertie")
+        .navigationDestination(for: Entry.self) { Stage(entry: $0) }
     }
 }
 
-private extension View {
-    /// From iOS 26 a scroll view blurs what lies under the status bar. A film at the top should stay sharp
-    @ViewBuilder func clearTop() -> some View { if #available(iOS 26, *) { scrollEdgeEffectHidden(true, for: .top) } else { self } }
+struct Row: View {
+    let entry: Entry
+    @State private var film: GertieFilm?
+    @State private var refused = false
+
+    var body: some View {
+        NavigationLink(value: entry) {
+            HStack(spacing: 14) {
+                ZStack {
+                    Checks(size: 6)
+                    if let film { Image(decorative: film.poster, scale: 1).resizable().interpolation(.high).scaledToFit() } else if refused { Image(systemName: "xmark").foregroundStyle(.secondary) }
+                }
+                .frame(width: 84, height: 56).clipShape(RoundedRectangle(cornerRadius: 8))
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(entry.title).font(.headline)
+                    if let line = entry.note ?? film.flatMap({ $0.timelines.count > 1 ? $0.timelines.joined(separator: ", ") : nil }) { Text(line).font(.subheadline).foregroundStyle(.secondary).lineLimit(2) }
+                }
+            }
+            .padding(.vertical, 4)
+        }
+        .task { guard film == nil, let u = entry.url else { return }; film = try? await GertieFilm.open(u); refused = film == nil }
+    }
+}
+
+/// What lies behind a film, to see where it is clear
+enum Ground: String, CaseIterable, Identifiable {
+    case checks = "Checks", white = "White", night = "Night", stripes = "Stripes"
+    var id: Self { self }
+    @ViewBuilder var view: some View {
+        switch self {
+        case .checks: Checks(size: 14)
+        case .white: Color.white
+        case .night: Color(red: 0.05, green: 0.06, blue: 0.10)
+        case .stripes: HStack(spacing: 0) { ForEach(0..<9, id: \.self) { i in [Color(red: 0.95, green: 0.35, blue: 0.27), Color(red: 1, green: 0.79, blue: 0.27), Color(red: 0.16, green: 0.62, blue: 0.56)][i % 3] } }
+        }
+    }
+}
+
+struct Checks: View {
+    let size: CGFloat
+    var body: some View {
+        Canvas { c, s in
+            c.fill(Path(CGRect(origin: .zero, size: s)), with: .color(Color(white: 0.93)))
+            var p = Path(); for y in 0...Int(s.height / size) { for x in 0...Int(s.width / size) where (x + y) % 2 == 1 { p.addRect(CGRect(x: CGFloat(x) * size, y: CGFloat(y) * size, width: size, height: size)) } }
+            c.fill(p, with: .color(Color(white: 0.80)))
+        }
+    }
 }

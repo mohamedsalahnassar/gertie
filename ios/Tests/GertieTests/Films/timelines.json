@@ -1,0 +1,1571 @@
+{
+ "plays": [
+  {
+   "name": "one clip",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "intro, then a loop",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"play\":\"b\",\"times\":\"forever\"}]}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "version 1",
+   "tag": "{\"gertie\":1,\"fps\":30,\"intro\":[0,30],\"loop\":[30,90]}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "intro",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "loop",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "loop",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "loop",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "version 1, no loop",
+   "tag": "{\"gertie\":1,\"fps\":30,\"intro\":[0,30]}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "intro",
+     "value": 1
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "several loops",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"play\":\"b\",\"times\":3},\"c\",{\"play\":\"d\",\"times\":2},{\"play\":\"a\",\"speed\":0.5}]}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "c",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "d",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "d",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 0.5
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "loops inside a loop",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"repeat\":[{\"repeat\":[{\"play\":\"b\",\"times\":2},\"c\"],\"times\":2},\"d\"]}]}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "c",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "c",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "d",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "c",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "c",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "d",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "a repeat that ends",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":[\"a\",\"b\"],\"times\":2},{\"hold\":1.5},\"c\"]}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "hold",
+     "value": 1.5
+    },
+    {
+     "timeline": "main",
+     "clip": "c",
+     "value": 1
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "go",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"go\":\"rest\"}],\"rest\":[{\"play\":\"b\",\"times\":2},\"c\",{\"go\":\"rest\"}]}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "rest",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "rest",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "rest",
+     "clip": "c",
+     "value": 1
+    },
+    {
+     "timeline": "rest",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "rest",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "rest",
+     "clip": "c",
+     "value": 1
+    },
+    {
+     "timeline": "rest",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "rest",
+     "clip": "b",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "chance",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":[{\"play\":\"a\",\"times\":[2,4]},{\"pick\":[\"b\",\"c\",\"d\"]},{\"hold\":[1,2]}]}]}}",
+   "random": [
+    0.1,
+    0.9,
+    0.5,
+    0.99,
+    0,
+    0.25,
+    0.7,
+    0.3,
+    0.999
+   ],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "d",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "hold",
+     "value": 1.5
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "hold",
+     "value": 1.25
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "c",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "hold",
+     "value": 1.999
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "d",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "hold",
+     "value": 1.5
+    }
+   ]
+  },
+  {
+   "name": "pick goes elsewhere",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"pick\":[{\"go\":\"x\"},{\"go\":\"y\"}]}],\"x\":[\"b\",{\"go\":\"main\"}],\"y\":[\"c\",{\"go\":\"main\"}]}}",
+   "random": [
+    0.9,
+    0.1,
+    0.6,
+    0.4
+   ],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "y",
+     "clip": "c",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "x",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "y",
+     "clip": "c",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "x",
+     "clip": "b",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "nothing to show",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"go\":\"x\"}],\"x\":[{\"go\":\"y\"}],\"y\":[{\"go\":\"x\"}]}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "an empty wait",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":[{\"hold\":0}]}]}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "hold",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "name": "a wait without end",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"repeat\":[{\"hold\":1}]},\"b\"]}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "hold",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "name": "waits in waits",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"repeat\":[{\"repeat\":[{\"hold\":1},{\"hold\":0}],\"times\":3},{\"pick\":[{\"hold\":1},{\"hold\":[1,2]}]}]}]}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "hold",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "name": "a wait without end inside a loop",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":[\"a\",{\"repeat\":[{\"hold\":1}]},\"b\"]}]}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "hold",
+     "value": -1
+    }
+   ]
+  },
+  {
+   "name": "out of a wait without end",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"repeat\":[{\"hold\":1}]}],\"done\":[\"c\"]}}",
+   "random": [],
+   "go": [
+    {
+     "at": 2,
+     "to": "done"
+    }
+   ],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "hold",
+     "value": -1
+    },
+    {
+     "timeline": "done",
+     "clip": "c",
+     "value": 1
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "a choice that may wait",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":[{\"pick\":[{\"hold\":1},\"b\"]}]}]}}",
+   "random": [
+    0.1,
+    0.9
+   ],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "hold",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "hold",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "names that languages use themselves",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"constructor\":[0,30],\"toString\":[30,60],\"nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\":[60,90]},\"timelines\":{\"main\":[\"constructor\",{\"go\":\"hasOwnProperty\"}],\"hasOwnProperty\":[{\"repeat\":[\"toString\",\"nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"]}]},\"cues\":{\"valueOf\":3}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "constructor",
+     "value": 1
+    },
+    {
+     "timeline": "hasOwnProperty",
+     "clip": "toString",
+     "value": 1
+    },
+    {
+     "timeline": "hasOwnProperty",
+     "clip": "nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+     "value": 1
+    },
+    {
+     "timeline": "hasOwnProperty",
+     "clip": "toString",
+     "value": 1
+    }
+   ]
+  },
+  {
+   "name": "small and capital letters",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90],\"A\":[60,90]},\"timelines\":{\"main\":[\"a\",\"A\",{\"go\":\"Main\"}],\"Main\":[\"b\"]}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "A",
+     "value": 1
+    },
+    {
+     "timeline": "Main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "fields that nobody knows",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"play\":\"a\",\"time\":\"forever\",\"note\":null},{\"repeat\":[\"b\"],\"times\":2,\"very odd\":[1,{\"a\":\"é\"}]}]},\"cue\":{\"pop\":1},\"author\":\"x\",\"mask\":null,\"cues\":null,\"stills\":null,\"color\":null}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "equal keys, the last one counts",
+   "tag": "{\"gertie\":1,\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,10],\"b\":[10,20],\"a\":[20,30]},\"timelines\":{\"main\":[\"a\"]},\"timelines\":{\"main\":[{\"play\":\"a\",\"speed\":2,\"speed\":4,\"play\":\"b\"},\"a\"],\"main\":[{\"play\":\"b\",\"speed\":2,\"speed\":4},\"a\"]}}",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 4
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "spaces, escapes and numbers of all kinds",
+   "tag": " {\t\"gertie\" : 2.0,\r\n\"fps\":3E1, \"note\":\"\\u00e9\\n\\/\\ud83d\\ude00 \", \"clips\":{\"\\u0061\":[-0,1e1]},\"timelines\":{\"main\":[{\"play\":\"a\",\"speed\":5e-1},\"\\u0061\"]}, \"more\":[true,false,null,-1.5E+3,{},[]]} ",
+   "random": [],
+   "go": [],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 0.5
+    },
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    }
+   ]
+  },
+  {
+   "name": "other timelines",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"play\":\"b\",\"times\":\"forever\"}],\"done\":[\"c\",\"d\"]}}",
+   "random": [],
+   "go": [
+    {
+     "at": 3,
+     "to": "done"
+    }
+   ],
+   "runs": [
+    {
+     "timeline": "main",
+     "clip": "a",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "main",
+     "clip": "b",
+     "value": 1
+    },
+    {
+     "timeline": "done",
+     "clip": "c",
+     "value": 1
+    },
+    {
+     "timeline": "done",
+     "clip": "d",
+     "value": 1
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    },
+    {
+     "timeline": "",
+     "clip": "end",
+     "value": 0
+    }
+   ]
+  }
+ ],
+ "wrong": [
+  {
+   "name": "no main",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"x\":[\"a\"]}}"
+  },
+  {
+   "name": "empty timeline",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[]}}"
+  },
+  {
+   "name": "unknown clip",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"z\"]}}"
+  },
+  {
+   "name": "unknown timeline",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"go\":\"z\"}]}}"
+  },
+  {
+   "name": "unknown step",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"dance\":1}]}}"
+  },
+  {
+   "name": "two steps in one",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"play\":\"a\",\"go\":\"main\"}]}}"
+  },
+  {
+   "name": "zero times",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"play\":\"a\",\"times\":0}]}}"
+  },
+  {
+   "name": "too many times",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"play\":\"a\",\"times\":1000000000}]}}"
+  },
+  {
+   "name": "times turned round",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"play\":\"a\",\"times\":[4,2]}]}}"
+  },
+  {
+   "name": "standing still",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"play\":\"a\",\"speed\":0}]}}"
+  },
+  {
+   "name": "no time",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"hold\":-1}]}}"
+  },
+  {
+   "name": "empty repeat",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":[]}]}}"
+  },
+  {
+   "name": "empty pick",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"pick\":[]}]}}"
+  },
+  {
+   "name": "too deep",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":[{\"repeat\":[{\"repeat\":[{\"repeat\":[{\"repeat\":[{\"repeat\":[{\"repeat\":[{\"repeat\":[{\"repeat\":[{\"repeat\":[{\"repeat\":[{\"repeat\":[\"a\"]}]}]}]}]}]}]}]}]}]}]}]}]}}"
+  },
+  {
+   "name": "too many steps",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\",\"a\"]}}"
+  },
+  {
+   "name": "empty clip",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[5,5]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "no clips",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "still of nothing",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]},\"stills\":{\"z\":1}}"
+  },
+  {
+   "name": "bad cue",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"pop\":[1.5]}}"
+  },
+  {
+   "name": "version 3",
+   "tag": "{\"gertie\":3,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "no version",
+   "tag": "{\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "fps",
+   "tag": "{\"gertie\":2,\"fps\":0,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "mask without size",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]},\"mask\":[0,0,0,5]}"
+  },
+  {
+   "name": "version 1 without anything",
+   "tag": "{\"gertie\":1,\"fps\":30}"
+  },
+  {
+   "name": "mask without color",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]},\"mask\":[0,120,320,60]}"
+  },
+  {
+   "name": "mask over color",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]},\"color\":[0,0,320,180],\"mask\":[0,179,320,60]}"
+  },
+  {
+   "name": "mask over color, version 1",
+   "tag": "{\"gertie\":1,\"fps\":30,\"loop\":[0,30],\"color\":[0,0,96,48],\"mask\":[95,0,96,24]}"
+  },
+  {
+   "name": "mask without color, version 1",
+   "tag": "{\"gertie\":1,\"fps\":30,\"loop\":[0,30],\"mask\":[0,56,96,24]}"
+  },
+  {
+   "name": "clip called \"\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"\":[0,30]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "timeline called \"\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"],\"\":[\"a\"]}}"
+  },
+  {
+   "name": "cue called \"\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"\":1}}"
+  },
+  {
+   "name": "clip called \"1a\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"1a\":[0,30]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "timeline called \"1a\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"],\"1a\":[\"a\"]}}"
+  },
+  {
+   "name": "cue called \"1a\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"1a\":1}}"
+  },
+  {
+   "name": "clip called \"_a\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"_a\":[0,30]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "timeline called \"_a\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"],\"_a\":[\"a\"]}}"
+  },
+  {
+   "name": "cue called \"_a\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"_a\":1}}"
+  },
+  {
+   "name": "clip called \"-a\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"-a\":[0,30]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "timeline called \"-a\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"],\"-a\":[\"a\"]}}"
+  },
+  {
+   "name": "cue called \"-a\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"-a\":1}}"
+  },
+  {
+   "name": "clip called \"a b\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"a b\":[0,30]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "timeline called \"a b\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"],\"a b\":[\"a\"]}}"
+  },
+  {
+   "name": "cue called \"a b\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"a b\":1}}"
+  },
+  {
+   "name": "clip called \"a.b\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"a.b\":[0,30]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "timeline called \"a.b\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"],\"a.b\":[\"a\"]}}"
+  },
+  {
+   "name": "cue called \"a.b\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"a.b\":1}}"
+  },
+  {
+   "name": "clip called \"é\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"é\":[0,30]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "timeline called \"é\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"],\"é\":[\"a\"]}}"
+  },
+  {
+   "name": "cue called \"é\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"é\":1}}"
+  },
+  {
+   "name": "clip called \"é\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"é\":[0,30]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "timeline called \"é\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"],\"é\":[\"a\"]}}"
+  },
+  {
+   "name": "cue called \"é\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"é\":1}}"
+  },
+  {
+   "name": "clip called \"aé\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"aé\":[0,30]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "timeline called \"aé\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"],\"aé\":[\"a\"]}}"
+  },
+  {
+   "name": "cue called \"aé\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"aé\":1}}"
+  },
+  {
+   "name": "clip called \"K\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"K\":[0,30]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "timeline called \"K\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"],\"K\":[\"a\"]}}"
+  },
+  {
+   "name": "cue called \"K\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"K\":1}}"
+  },
+  {
+   "name": "clip called \"__proto__\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"__proto__\":[0,30]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "timeline called \"__proto__\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"],\"__proto__\":[\"a\"]}}"
+  },
+  {
+   "name": "cue called \"__proto__\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"__proto__\":1}}"
+  },
+  {
+   "name": "clip called \"a\\n\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"a\\n\":[0,30]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "timeline called \"a\\n\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"],\"a\\n\":[\"a\"]}}"
+  },
+  {
+   "name": "cue called \"a\\n\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"a\\n\":1}}"
+  },
+  {
+   "name": "clip called \"nnxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"nnxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\":[0,30]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "timeline called \"nnxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"],\"nnxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\":[\"a\"]}}"
+  },
+  {
+   "name": "cue called \"nnxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30]},\"timelines\":{\"main\":[\"a\"]},\"cues\":{\"nnxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\":1}}"
+  },
+  {
+   "name": "clips that look alike",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"K\":[0,30]},\"timelines\":{\"main\":[\"K\"]}}"
+  },
+  {
+   "name": "capital letter",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"A\"]}}"
+  },
+  {
+   "name": "no such clip, but every object has it",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"toString\"]}}"
+  },
+  {
+   "name": "no such timeline, but every object has it",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"go\":\"constructor\"}]}}"
+  },
+  {
+   "name": "step {\"pick\":[\"a\"],\"times\":3}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"pick\":[\"a\"],\"times\":3}]}}"
+  },
+  {
+   "name": "step {\"hold\":1,\"times\":3}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"hold\":1,\"times\":3}]}}"
+  },
+  {
+   "name": "step {\"go\":\"main\",\"times\":3}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"go\":\"main\",\"times\":3}]}}"
+  },
+  {
+   "name": "step {\"pick\":[\"a\"],\"times\":null}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"pick\":[\"a\"],\"times\":null}]}}"
+  },
+  {
+   "name": "step {\"repeat\":[\"a\"],\"speed\":2}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":[\"a\"],\"speed\":2}]}}"
+  },
+  {
+   "name": "step {\"pick\":[\"a\"],\"speed\":2}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"pick\":[\"a\"],\"speed\":2}]}}"
+  },
+  {
+   "name": "step {\"hold\":1,\"speed\":1}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"hold\":1,\"speed\":1}]}}"
+  },
+  {
+   "name": "step {\"go\":\"main\",\"speed\":1}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"go\":\"main\",\"speed\":1}]}}"
+  },
+  {
+   "name": "step {\"play\":null}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"play\":null}]}}"
+  },
+  {
+   "name": "step {\"repeat\":null}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":null}]}}"
+  },
+  {
+   "name": "step {\"pick\":null}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"pick\":null}]}}"
+  },
+  {
+   "name": "step {\"hold\":null}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"hold\":null}]}}"
+  },
+  {
+   "name": "step {\"go\":null}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"go\":null}]}}"
+  },
+  {
+   "name": "step {\"play\":\"a\",\"go\":null}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"play\":\"a\",\"go\":null}]}}"
+  },
+  {
+   "name": "step {\"repeat\":[\"a\"],\"hold\":null}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":[\"a\"],\"hold\":null}]}}"
+  },
+  {
+   "name": "step {\"play\":\"a\",\"times\":null}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"play\":\"a\",\"times\":null}]}}"
+  },
+  {
+   "name": "step {\"play\":\"a\",\"speed\":null}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"play\":\"a\",\"speed\":null}]}}"
+  },
+  {
+   "name": "step {\"repeat\":[\"a\"],\"times\":null}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":[\"a\"],\"times\":null}]}}"
+  },
+  {
+   "name": "step {}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{}]}}"
+  },
+  {
+   "name": "step {\"time\":3}",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"time\":3}]}}"
+  },
+  {
+   "name": "step null",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[null]}}"
+  },
+  {
+   "name": "JSON: comma in a list",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[\"a\",]}}"
+  },
+  {
+   "name": "JSON: comma in an object",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[{\"play\":\"a\",}]}}"
+  },
+  {
+   "name": "JSON: two commas",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[\"a\",,\"b\"]}}"
+  },
+  {
+   "name": "JSON: number 030",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[{\"play\":\"a\",\"times\":030}]}}"
+  },
+  {
+   "name": "JSON: number +3",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[{\"play\":\"a\",\"times\":+3}]}}"
+  },
+  {
+   "name": "JSON: number 3.",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[{\"play\":\"a\",\"times\":3.}]}}"
+  },
+  {
+   "name": "JSON: number .5",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[{\"play\":\"a\",\"speed\":.5}]}}"
+  },
+  {
+   "name": "JSON: number 1e",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[{\"play\":\"a\",\"speed\":1e}]}}"
+  },
+  {
+   "name": "JSON: number 0x1",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[{\"play\":\"a\",\"speed\":0x1}]}}"
+  },
+  {
+   "name": "JSON: number NaN",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[{\"play\":\"a\",\"speed\":NaN}]}}"
+  },
+  {
+   "name": "JSON: number -",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[{\"hold\":-}]}}"
+  },
+  {
+   "name": "JSON: raw line break",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[\"a\",{\"hold\":1,\"x\":\"\n\"}]}}"
+  },
+  {
+   "name": "JSON: raw tab",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[\"a\",{\"hold\":1,\"x\":\"\t\"}]}}"
+  },
+  {
+   "name": "JSON: bad escape",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[\"a\",{\"hold\":1,\"x\":\"\\x41\"}]}}"
+  },
+  {
+   "name": "JSON: bad \\u",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[\"a\",{\"hold\":1,\"x\":\"\\u00g1\"}]}}"
+  },
+  {
+   "name": "JSON: short \\u",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[\"a\",{\"hold\":1,\"x\":\"\\u41\"}]}}"
+  },
+  {
+   "name": "JSON: single quotes",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":['a']}}"
+  },
+  {
+   "name": "JSON: no quotes",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[a]}}"
+  },
+  {
+   "name": "JSON: comment",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[\"a\"/* */]}}"
+  },
+  {
+   "name": "JSON: True",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[{\"play\":\"a\",\"x\":True}]}}"
+  },
+  {
+   "name": "JSON: odd space",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60]},\"timelines\":{\"main\":[\"a\", \"b\"]}}"
+  },
+  {
+   "name": "JSON: something behind it",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]}}}"
+  },
+  {
+   "name": "JSON: a second one",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]}}{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "JSON: cut off",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]}"
+  },
+  {
+   "name": "JSON: a mark in front",
+   "tag": "﻿{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "JSON: a comma at the end",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]},}"
+  },
+  {
+   "name": "JSON: a key without quotes",
+   "tag": "{gertie:2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]}}"
+  },
+  {
+   "name": "JSON: too deep",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]},\"x\":[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]}"
+  },
+  {
+   "name": "JSON: a list",
+   "tag": "[]"
+  },
+  {
+   "name": "JSON: nothing",
+   "tag": ""
+  },
+  {
+   "name": "equal keys, the last one is wrong",
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]},\"fps\":0}"
+  }
+ ],
+ "stills": [
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"play\":\"b\",\"times\":\"forever\"}]}}",
+   "timeline": "main",
+   "frame": 30
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]}}",
+   "timeline": "main",
+   "frame": 29
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"go\":\"rest\"}],\"rest\":[{\"play\":\"b\",\"times\":2},\"c\",{\"go\":\"rest\"}]}}",
+   "timeline": "main",
+   "frame": 74
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"repeat\":[{\"repeat\":[{\"play\":\"b\",\"times\":2},\"c\"],\"times\":2},\"d\"]}]}}",
+   "timeline": "main",
+   "frame": 30
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":[{\"play\":\"a\",\"times\":[2,4]},{\"pick\":[\"b\",\"c\",\"d\"]},{\"hold\":[1,2]}]}]}}",
+   "timeline": "main",
+   "frame": 0
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"play\":\"b\",\"times\":\"forever\"}],\"done\":[\"c\",\"d\"]}}",
+   "timeline": "done",
+   "frame": 89
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]},\"stills\":{\"main\":7}}",
+   "timeline": "main",
+   "frame": 7
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"go\":\"x\"}],\"x\":[\"b\"]},\"stills\":{\"x\":40}}",
+   "timeline": "main",
+   "frame": 40
+  },
+  {
+   "tag": "{\"gertie\":1,\"fps\":30,\"intro\":[0,30],\"loop\":[30,90]}",
+   "timeline": "main",
+   "frame": 30
+  },
+  {
+   "tag": "{\"gertie\":1,\"fps\":30,\"intro\":[0,30]}",
+   "timeline": "main",
+   "frame": 29
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"repeat\":[{\"hold\":1}]},\"b\"]}}",
+   "timeline": "main",
+   "frame": 29
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"b\",{\"repeat\":[{\"repeat\":[{\"hold\":1}]},\"c\"]}]}}",
+   "timeline": "main",
+   "frame": 59
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"b\":[30,60],\"a\":[10,30]},\"timelines\":{\"main\":[{\"repeat\":[{\"hold\":1}]},\"b\"]}}",
+   "timeline": "main",
+   "frame": 10
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"go\":\"x\"}],\"x\":[{\"pick\":[{\"repeat\":[{\"hold\":0}]},\"b\"]}]}}",
+   "timeline": "main",
+   "frame": 29
+  },
+  {
+   "tag": "{\"gertie\":1,\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,10],\"b\":[10,20],\"a\":[20,30]},\"timelines\":{\"main\":[\"a\"]},\"timelines\":{\"main\":[{\"play\":\"a\",\"speed\":2,\"speed\":4,\"play\":\"b\"},\"a\"],\"main\":[{\"play\":\"b\",\"speed\":2,\"speed\":4},\"a\"]}}",
+   "timeline": "main",
+   "frame": 29
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"constructor\":[0,30],\"toString\":[30,60],\"nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\":[60,90]},\"timelines\":{\"main\":[\"constructor\",{\"go\":\"hasOwnProperty\"}],\"hasOwnProperty\":[{\"repeat\":[\"toString\",\"nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"]}]},\"cues\":{\"valueOf\":3}}",
+   "timeline": "main",
+   "frame": 30
+  }
+ ],
+ "lasts": [
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\"]}}",
+   "timeline": "main",
+   "seconds": 1
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":[\"a\",\"b\"],\"times\":2},{\"hold\":1.5},\"c\"]}}",
+   "timeline": "main",
+   "seconds": 6
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"play\":\"b\",\"times\":3},\"c\",{\"play\":\"d\",\"times\":2},{\"play\":\"a\",\"speed\":0.5}]}}",
+   "timeline": "main",
+   "seconds": 7.5
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"play\":\"b\",\"times\":\"forever\"}],\"done\":[\"c\",\"d\"]}}",
+   "timeline": "done",
+   "seconds": 1
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"play\":\"b\",\"times\":\"forever\"}],\"done\":[\"c\",\"d\"]}}",
+   "timeline": "main",
+   "seconds": -1
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"go\":\"rest\"}],\"rest\":[{\"play\":\"b\",\"times\":2},\"c\",{\"go\":\"rest\"}]}}",
+   "timeline": "main",
+   "seconds": -1
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[\"a\",{\"repeat\":[{\"hold\":1}]},\"b\"]}}",
+   "timeline": "main",
+   "seconds": -1
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"play\":\"a\",\"times\":[2,5],\"speed\":2},{\"pick\":[\"c\",\"b\"]},{\"hold\":[0.5,9]},{\"go\":\"x\"},\"a\"],\"x\":[\"d\"]}}",
+   "timeline": "main",
+   "seconds": 2.5
+  },
+  {
+   "tag": "{\"gertie\":2,\"fps\":30,\"clips\":{\"a\":[0,30],\"b\":[30,60],\"c\":[60,75],\"d\":[75,90]},\"timelines\":{\"main\":[{\"repeat\":[\"a\",{\"go\":\"x\"}],\"times\":3},\"a\"],\"x\":[\"d\"]}}",
+   "timeline": "main",
+   "seconds": 1.5
+  }
+ ],
+ "comments": [
+  {
+   "name": "a tag",
+   "bytes": "eyJnZXJ0aWUiOjIsImZwcyI6MzAsImNsaXBzIjp7ImEiOlswLDMwXSwiYiI6WzMwLDYwXSwiYyI6WzYwLDc1XSwiZCI6Wzc1LDkwXX0sInRpbWVsaW5lcyI6eyJtYWluIjpbImEiXX19",
+   "spaces": 0,
+   "is": "tag"
+  },
+  {
+   "name": "with spaces around it",
+   "bytes": "IAkNCnsiZ2VydGllIjoyLCJmcHMiOjMwLCJjbGlwcyI6eyJhIjpbMCwzMF0sImIiOlszMCw2MF0sImMiOls2MCw3NV0sImQiOls3NSw5MF19LCJ0aW1lbGluZXMiOnsibWFpbiI6WyJhIl19fQ==",
+   "spaces": 3,
+   "is": "tag"
+  },
+  {
+   "name": "as long as may be",
+   "bytes": "eyJnZXJ0aWUiOjIsImZwcyI6MzAsImNsaXBzIjp7ImEiOlswLDMwXSwiYiI6WzMwLDYwXSwiYyI6WzYwLDc1XSwiZCI6Wzc1LDkwXX0sInRpbWVsaW5lcyI6eyJtYWluIjpbImEiXX19",
+   "spaces": 65431,
+   "is": "tag"
+  },
+  {
+   "name": "one byte too long",
+   "bytes": "eyJnZXJ0aWUiOjIsImZwcyI6MzAsImNsaXBzIjp7ImEiOlswLDMwXSwiYiI6WzMwLDYwXSwiYyI6WzYwLDc1XSwiZCI6Wzc1LDkwXX0sInRpbWVsaW5lcyI6eyJtYWluIjpbImEiXX19",
+   "spaces": 65432,
+   "is": "error"
+  },
+  {
+   "name": "cut off",
+   "bytes": "eyJnZXJ0aWUiOjIsImZwcyI6MzAsImNsaXBzIjp7ImEiOlswLDMwXQ==",
+   "spaces": 0,
+   "is": "error"
+  },
+  {
+   "name": "not a tag inside",
+   "bytes": "eyJnZXJ0aWUifQ==",
+   "spaces": 0,
+   "is": "error"
+  },
+  {
+   "name": "not UTF-8",
+   "bytes": "eyJnZXJ0aWUiOjIsImZwcyI6MzAsImNsaXBzIjp7ImEiOlswLDMwXSwiYiI6WzMwLDYwXSwiYyI6WzYwLDc1XSwiZCI6Wzc1LDkwXX0sInRpbWVsaW5lcyI6eyJtYWluIjpbImEiXX0sIm5vdGUiOiLpIn0=",
+   "spaces": 0,
+   "is": "error"
+  },
+  {
+   "name": "UTF-8 in a note",
+   "bytes": "eyJnZXJ0aWUiOjIsImZwcyI6MzAsImNsaXBzIjp7ImEiOlswLDMwXSwiYiI6WzMwLDYwXSwiYyI6WzYwLDc1XSwiZCI6Wzc1LDkwXX0sInRpbWVsaW5lcyI6eyJtYWluIjpbImEiXX0sIm5vdGUiOiLDqSJ9",
+   "spaces": 0,
+   "is": "tag"
+  },
+  {
+   "name": "longer than may be, counted in bytes",
+   "bytes": "eyJnZXJ0aWUiOjIsImZwcyI6MzAsImNsaXBzIjp7ImEiOlswLDMwXSwiYiI6WzMwLDYwXSwiYyI6WzYwLDc1XSwiZCI6Wzc1LDkwXX0sInRpbWVsaW5lcyI6eyJtYWluIjpbImEiXX0sIm5vdGUiOiLDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpw6nDqcOpIn0=",
+   "spaces": 65401,
+   "is": "error"
+  },
+  {
+   "name": "words",
+   "bytes": "bWFkZSB3aXRoIGNhcmU=",
+   "spaces": 0,
+   "is": "plain"
+  },
+  {
+   "name": "words about it",
+   "bytes": "bWFkZSB3aXRoICJnZXJ0aWUi",
+   "spaces": 0,
+   "is": "plain"
+  },
+  {
+   "name": "other JSON",
+   "bytes": "eyJtYWRlIjoid2l0aCBjYXJlIn0=",
+   "spaces": 0,
+   "is": "plain"
+  },
+  {
+   "name": "other JSON that is damaged",
+   "bytes": "eyJtYWRlIjo=",
+   "spaces": 0,
+   "is": "plain"
+  },
+  {
+   "name": "a list",
+   "bytes": "WyJnZXJ0aWUiXQ==",
+   "spaces": 0,
+   "is": "plain"
+  },
+  {
+   "name": "long words",
+   "bytes": "eA==",
+   "spaces": 70000,
+   "is": "plain"
+  }
+ ]
+}

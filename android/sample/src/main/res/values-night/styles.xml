@@ -1,0 +1,7 @@
+<resources>
+    <style name="App" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/page</item><item name="android:colorAccent">@color/accent</item>
+        <item name="android:statusBarColor">@android:color/transparent</item><item name="android:textColorPrimary">@color/ink</item>
+    </style>
+    <color name="page">#161513</color><color name="card">#22201D</color><color name="ink">#F3EFE8</color><color name="soft">#A8A299</color><color name="line">#35322D</color><color name="accent">#FDBA74</color><color name="onAccent">#27160A</color>
+</resources>

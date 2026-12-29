@@ -1,33 +1,270 @@
 {
-  "defaults": { "size": [390, 200], "scale": 3 },
+  "defaults": { "scale": 3, "fps": 30 },
   "films": {
-    "gertie": {
-      "title": "Gertie",
-      "note": "A figure with nothing around it. She stands on whatever the app shows",
-      "scene": "gertie", "seeThrough": true, "opening": 4, "loop": 12,
-      "colors": ["#3F9E8C", "#CFE8D8", "#2C7568", "#2F8475", "#12332E"]
-    },
-    "koi": {
-      "title": "Koi",
-      "note": "The app's own background is the pond. Half-clear shadows",
-      "scene": "koi", "seeThrough": true, "opening": 3, "loop": 16,
-      "colors": ["#FFF6EA", "#EE5A24", "#2B2626", "#FFD9BC", "#0A2A33"], "params": { "fish": 4 }
-    },
-    "rain": {
-      "title": "Rain on the window",
-      "note": "A header that fades out into the app",
-      "scene": "rain", "opening": 4, "loop": 20, "fade": { "from": 138, "to": 198 },
-      "colors": ["#070B18", "#16243F", "#FFB454", "#FF5D5D", "#58C7FF", "#FFE9C2"], "params": { "rain": 0.6, "fog": 0.45 },
-      "variants": {
-        "evening": {},
-        "dawn": { "title": "Rain, dawn", "colors": ["#3B4A6B", "#D98E73", "#FFD08A", "#FFF1D6", "#F28F8F", "#FFFFFF"], "params": { "rain": 0.25, "fog": 0.6 } }
+    "mascot": {
+      "title": "Hermit",
+      "note": "For an empty state or an assistant. It rests by chance, is glad about a tap, thinks for as long as the app works, and sleeps when nobody is there",
+      "scene": "hermit",
+      "size": [240, 240],
+      "samples": 2,
+      "quality": 28,
+      "seeThrough": true,
+      "beat": 2,
+      "colors": ["#E4573D", "#FFEBD0", "#3E7FC4", "#14203A", "#FFC2B0", "#FFFDF8"],
+      "params": { "stripes": 9, "bigClaw": 1.2 },
+      "clips": {
+        "hello": 4,
+        "idle": 2,
+        "blink": 2,
+        "look": 4,
+        "polish": 4,
+        "click": 2,
+        "joy": 2,
+        "ponder": 2,
+        "think": 2,
+        "aha": 2,
+        "doze": 4,
+        "sleep": 4,
+        "wake": 3
+      },
+      "timelines": {
+        "main": ["hello", { "go": "rest" }],
+        "rest": [
+          {
+            "repeat": [
+              { "play": "idle", "times": [1, 3] },
+              { "pick": ["blink", { "repeat": ["blink", "look"], "times": 1 }, "look", "polish", { "play": "click", "times": [1, 2] }] }
+            ]
+          }
+        ],
+        "tap": ["joy", { "go": "rest" }],
+        "think": ["ponder", { "repeat": [{ "play": "think", "times": [1, 3] }, { "play": "think", "times": [1, 2], "speed": 1.35 }] }],
+        "answer": ["aha", { "go": "rest" }],
+        "sleep": ["doze", { "play": "sleep", "times": "forever" }],
+        "wake": ["wake", { "go": "rest" }]
+      },
+      "cues": {
+        "land": [["hello", 0.5], ["joy", 0.63]],
+        "hello": ["hello", 2.45],
+        "click": [["hello", 3.05], ["click", 0.55], ["click", 0.85], ["click", 1.04], ["click", 1.22], ["joy", 0.41], ["joy", 0.93]],
+        "shine": ["polish", 3.1],
+        "tick": [["think", 0.13], ["think", 0.63], ["think", 1.13], ["think", 1.63]],
+        "aha": ["aha", 0.46],
+        "asleep": ["doze", 3.3],
+        "awake": ["wake", 1.5]
+      },
+      "stills": {
+        "main": ["idle", 0],
+        "rest": ["idle", 0],
+        "tap": ["joy", 1.2],
+        "think": ["think", 0],
+        "answer": ["idle", 0],
+        "sleep": ["sleep", 0],
+        "wake": ["idle", 0]
       }
     },
-    "glass": {
-      "title": "Rolling lenses",
-      "note": "Solid to every edge, for a card. No fade",
-      "scene": "glass", "size": [358, 200], "opening": 3, "loop": 12, "fade": false,
-      "colors": ["#F4EFE6", "#E4572E", "#17325C", "#F3A712", "#7FB7BE"], "params": { "waves": 46, "bend": 0.55 }
+    "tour": {
+      "title": "House, boat, beach",
+      "note": "Three pages of a first visit, made from the same eight pieces. Forward with \"two\" and \"three\", back with \"back_two\" and \"back_one\". \"one\" builds the first page from nothing",
+      "scene": "tour",
+      "size": [360, 360],
+      "samples": 2,
+      "quality": 29,
+      "seeThrough": true,
+      "beat": 2,
+      "clips": { "enter": 2, "home": 2, "eager": 2, "to_two": 2, "sail": 2, "gust": 2, "to_three": 2, "beach": 2, "kite": 2, "back_two": 2, "back_one": 2 },
+      "timelines": {
+        "main": [{ "go": "one" }],
+        "one": ["enter", { "go": "at_home" }],
+        "two": ["to_two", { "go": "at_sea" }],
+        "three": ["to_three", { "go": "at_the_beach" }],
+        "back_two": ["back_two", { "go": "at_sea" }],
+        "back_one": ["back_one", { "go": "at_home" }],
+        "at_home": [{ "repeat": [{ "play": "home", "times": [1, 3] }, "eager"] }],
+        "at_sea": [{ "repeat": [{ "play": "sail", "times": [2, 4] }, "gust"] }],
+        "at_the_beach": [{ "repeat": [{ "play": "beach", "times": [1, 3] }, "kite"] }]
+      },
+      "cues": { "turn": [["to_two", 0.6], ["to_three", 0.6], ["back_two", 0.6], ["back_one", 0.6]] },
+      "stills": { "main": ["home", 0], "one": ["home", 0], "two": ["sail", 0], "three": ["beach", 0], "back_two": ["sail", 0], "back_one": ["home", 0] },
+      "colors": ["#F2553D", "#FFF3E0", "#FFB52B", "#1C9AA8", "#2E7F5C", "#22415E"],
+      "params": { "hop": 1, "shadow": 0.5 }
+    },
+    "day": {
+      "title": "A day at the pool",
+      "note": "One place from morning to night, for a header, a widget or a background. The app says which hour it is",
+      "scene": "lido",
+      "size": [390, 300],
+      "samples": 2,
+      "quality": 28,
+      "beat": 4,
+      "clips": {
+        "morning": 4,
+        "gull": 4,
+        "toNoon": 4,
+        "noon": 4,
+        "splash": 8,
+        "toEvening": 4,
+        "evening": 4,
+        "swifts": 4,
+        "toNight": 4,
+        "night": 4,
+        "paw": 4,
+        "toMorning": 4
+      },
+      "colors": ["#F0523A", "#FFF6E8", "#F9B52C", "#1C2B33", "#27B7B0", "#E8A183"],
+      "timelines": {
+        "main": [{ "repeat": [{ "play": "morning", "times": [2, 4] }, { "pick": ["gull", { "play": "morning", "times": [1, 2] }] }] }],
+        "morning": ["toMorning", { "go": "main" }],
+        "noon": ["toNoon", { "repeat": [{ "play": "noon", "times": [1, 3] }, { "pick": ["splash", { "play": "noon", "times": [1, 2] }] }] }],
+        "evening": ["toEvening", { "repeat": [{ "play": "evening", "times": [1, 3] }, { "pick": ["swifts", { "play": "evening", "times": [1, 2] }] }] }],
+        "night": ["toNight", { "repeat": [{ "play": "night", "times": [1, 3] }, { "pick": ["paw", { "play": "night", "times": [1, 2] }] }] }],
+        "wholeDay": [
+          {
+            "repeat": [
+              { "play": "morning", "times": [1, 2] },
+              "gull",
+              "toNoon",
+              "noon",
+              "splash",
+              "toEvening",
+              "evening",
+              "swifts",
+              "toNight",
+              "night",
+              "paw",
+              "toMorning"
+            ]
+          }
+        ]
+      },
+      "cues": { "splash": ["splash", 4.72], "lights": ["toNight", 1.6] },
+      "stills": { "main": ["morning", 0], "noon": ["noon", 0], "evening": ["evening", 0], "night": ["night", 0], "wholeDay": ["noon", 0] }
+    },
+    "send": {
+      "title": "In the hole",
+      "note": "While something is sent or saved: \"work\" rolls for as long as it takes, then \"done\" or \"fail\"",
+      "scene": "dish",
+      "size": [200, 200],
+      "samples": 2,
+      "quality": 22,
+      "seeThrough": true,
+      "beat": 1.2,
+      "colors": ["#FFC02E", "#E6EDF6", "#86ABDD", "#1FA06B", "#FFF8E8", "#22304A"],
+      "params": { "rise": 1 },
+      "clips": { "fidget": 1.2, "go": 1.2, "round": 1.2, "near": 1.2, "done": 2.4, "fail": 2.4, "reset": 1.2, "back": 1.2 },
+      "timelines": {
+        "main": [{ "go": "rest" }],
+        "rest": [{ "repeat": ["fidget", { "hold": [2.5, 6] }] }],
+        "work": ["go", { "repeat": [{ "play": "round", "times": [1, 3] }, { "pick": ["near", { "play": "round", "speed": 1.25 }] }] }],
+        "done": ["done"],
+        "fail": ["fail"],
+        "reset": ["reset", { "go": "rest" }],
+        "back": ["back", { "go": "rest" }],
+        "again": ["back", { "go": "work" }]
+      },
+      "cues": { "start": ["go", 0.45], "done": ["done", 0.9], "pop": ["done", 1.4], "fail": ["fail", 1.32] },
+      "stills": {
+        "main": ["fidget", 0],
+        "rest": ["fidget", 0],
+        "work": ["round", 0.3],
+        "done": ["done", 2.36],
+        "fail": ["fail", 2.36],
+        "reset": ["fidget", 0],
+        "back": ["fidget", 0],
+        "again": ["round", 0.3]
+      }
+    },
+    "player": {
+      "title": "A ball and seven rings",
+      "note": "For a music, sleep or focus screen. \"play\" is 60 beats a minute, \"sleep\" half of that, and \"pause\" comes to rest",
+      "scene": "player",
+      "size": [360, 360],
+      "samples": 2,
+      "quality": 22,
+      "beat": 1,
+      "clips": { "breath": 3, "lift": 1.5, "beat": 1, "patter": 1, "leap": 2, "splash": 1, "right": 2, "left": 2, "whirl": 2, "settle": 2.5 },
+      "timelines": {
+        "main": [{ "go": "calm" }],
+        "calm": [{ "repeat": ["breath", { "hold": [0.3, 1.2] }] }],
+        "play": ["lift", { "go": "playing" }],
+        "playing": [
+          {
+            "repeat": [
+              { "play": "beat", "times": [3, 6] },
+              {
+                "pick": [
+                  { "repeat": ["patter", "beat"], "times": [1, 2] },
+                  { "repeat": ["leap", "splash"], "times": [1, 2] },
+                  { "repeat": ["right", "left"], "times": [1, 2] },
+                  "whirl"
+                ]
+              }
+            ]
+          }
+        ],
+        "sleep": [
+          "lift",
+          {
+            "repeat": [
+              { "play": "beat", "times": [2, 4], "speed": 0.5 },
+              {
+                "pick": [
+                  { "play": "leap", "speed": 0.5 },
+                  { "play": "whirl", "speed": 0.5 },
+                  { "repeat": [{ "play": "right", "speed": 0.5 }, { "play": "left", "speed": 0.5 }], "times": 1 }
+                ]
+              }
+            ]
+          }
+        ],
+        "pause": ["settle", { "go": "calm" }]
+      },
+      "cues": {
+        "beat": [
+          ["beat", 0],
+          ["patter", 0],
+          ["patter", 0.5],
+          ["leap", 0],
+          ["splash", 0],
+          ["right", 0],
+          ["right", 1],
+          ["left", 0],
+          ["left", 1],
+          ["whirl", 0],
+          ["settle", 0]
+        ]
+      },
+      "stills": {
+        "main": ["breath", 0],
+        "calm": ["breath", 0],
+        "play": ["beat", 0.6],
+        "playing": ["beat", 0.6],
+        "sleep": ["beat", 0.6],
+        "pause": ["breath", 0]
+      },
+      "colors": ["#6E2428", "#F0A25F", "#A8302F", "#FFEBCB"],
+      "params": { "push": 1, "leap": 1, "glow": 1, "day": 1 }
+    },
+    "splash": {
+      "title": "Slats",
+      "note": "A start screen. The app puts its own content behind it at the cue \"through\", when the slats open",
+      "scene": "slats",
+      "size": [390, 844],
+      "scale": 2,
+      "samples": 2,
+      "quality": 22,
+      "seeThrough": true,
+      "maskAt": "beside",
+      "beat": 2,
+      "clips": { "open": 2.6, "idle": 2, "blink": 2, "ripple": 2, "leave": 1.7 },
+      "timelines": {
+        "main": ["open", { "go": "wait" }],
+        "wait": [{ "repeat": [{ "play": "idle", "times": [1, 3] }, { "pick": ["blink", "ripple"] }] }],
+        "leave": ["leave"]
+      },
+      "cues": { "ready": ["open", 2.2], "through": ["leave", 0.55] },
+      "stills": { "main": ["idle", 0], "wait": ["idle", 0] },
+      "colors": ["#146B4B", "#FFF7EA", "#FF7F2A", "#14211D"]
     }
   }
 }

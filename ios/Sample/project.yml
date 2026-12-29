@@ -2,24 +2,33 @@
 name: GertieSample
 options: { bundleIdPrefix: dev.gertie, deploymentTarget: { iOS: "16.0" } }
 packages: { Gertie: { path: ../.. } }
+settings: { base: { SWIFT_VERSION: "6.0", MARKETING_VERSION: "2.0", CURRENT_PROJECT_VERSION: 1, GENERATE_INFOPLIST_FILE: true } }
 targets:
   GertieSample:
     type: application
     platform: iOS
     sources:
       - Sources
-      # the examples of the repository, and the files the tests use
+      # the films of the repository, and the files the tests use
+      - { path: ../../films/films.json, buildPhase: resources }
       - { path: ../../films/files, type: folder, buildPhase: resources, name: Examples }
       - { path: ../Tests/GertieTests/Films, type: folder, buildPhase: resources, name: Broken }
     dependencies: [{ package: Gertie }]
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.gertie.sample
-        GENERATE_INFOPLIST_FILE: true
         INFOPLIST_KEY_UILaunchScreen_Generation: true
         INFOPLIST_KEY_CFBundleDisplayName: Gertie
         INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
-        MARKETING_VERSION: "1.0"
-        CURRENT_PROJECT_VERSION: 1
         TARGETED_DEVICE_FAMILY: "1,2"
-        SWIFT_VERSION: "5.0"
+  # what only shows in a window: tests of the view, with the sample as their app
+  ViewTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [../Tests/ViewTests]
+    dependencies: [{ target: GertieSample }, { package: Gertie }]
+    settings: { base: { PRODUCT_BUNDLE_IDENTIFIER: dev.gertie.sample.tests } }
+schemes:
+  GertieSample:
+    build: { targets: { GertieSample: all } }
+    test: { targets: [ViewTests], gatherCoverageData: false }

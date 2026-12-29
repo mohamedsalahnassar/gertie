@@ -1,58 +1,346 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Films</title><style>
-*{box-sizing:border-box;margin:0}:root{color-scheme:light dark;--bg:#E9ECF0;--ink:#15191F;--sub:#555E6B;--line:#C4CAD3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}@media(prefers-color-scheme:dark){:root{--bg:#121519;--ink:#EDF0F4;--sub:#9BA4B0;--line:#353B45}}
-body{background:var(--bg);color:var(--ink);padding:24px 20px 60px}main{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:390px minmax(0,1fr);gap:28px 40px;align-items:start}#see{position:sticky;top:20px;min-width:0}
-#app{position:relative;width:390px;max-width:100%;overflow:hidden;border-radius:18px;background:#181818}#app[data-b=white]{background:#fff}#app[data-b=blue]{background:linear-gradient(#123A7A,#4C86E0)}#app[data-b=plum]{background:linear-gradient(120deg,#5B2A86,#E07A5F)}
-#app .film{position:relative;width:100%}#app canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s ease-out}#app .rows{padding:14px 16px 20px;display:grid;gap:10px}#app .rows i{display:block;height:44px;border-radius:10px;background:rgba(128,134,146,.28)}
-button{font:inherit;font-size:14px;color:var(--ink);min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:none;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:focus-visible{outline:2px solid #4D8DFF;outline-offset:2px}
-.set{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#say{font-size:14px;line-height:1.5;margin-top:14px;min-height:64px;color:var(--sub)}#say b{color:var(--ink);font-weight:600}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px 16px}#list .p{display:block;width:100%;height:auto;padding:0;border:0;background:#181818;border-radius:10px;overflow:hidden}#list .p[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px;background:#181818}#list img{display:block;width:100%;aspect-ratio:1.95;object-fit:contain}#list h2{font-size:15px;font-weight:600;margin:8px 0 6px}.v{display:flex;flex-wrap:wrap;gap:4px}.v button{min-height:30px;padding:0 9px;font-size:13px}
-@media(max-width:840px){main{grid-template-columns:minmax(0,1fr)}#see{position:static}}
-</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="solid" color-interpolation-filters="sRGB"><feColorMatrix type="luminanceToAlpha"/></filter></svg>
-<main><div id="see"><div id="app" data-b="dark"><div class="film"></div><div class="rows"><i></i><i></i><i></i></div></div><div class="set" id="bg" role="group" aria-label="What lies behind the film"><button data-v="dark">Dark</button><button data-v="white">White</button><button data-v="blue">Blue</button><button data-v="plum">Plum</button><button id="again">Play from the start</button></div><p id="say" role="status"></p></div><div id="list"></div></main>
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:light dark;--bg:#E7EAEC;--card:#F6F7F8;--ink:#15191C;--sub:#545E66;--line:#C3CACF;--mark:#C8401B;--base:#23211F;--perf:#E7EAEC;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+@media(prefers-color-scheme:dark){:root{--bg:#131618;--card:#1C2023;--ink:#ECEFF1;--sub:#9AA5AD;--line:#363D42;--mark:#FF7A4F;--base:#2B2826;--perf:#131618}}
+body{background:var(--bg);color:var(--ink);line-height:1.45;font-size:15px}
+main{max-width:1180px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:20px 28px;align-items:start}
+#stage{position:relative;height:min(56vh,520px);min-height:280px;border-radius:14px;overflow:hidden;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+#stage canvas{max-width:100%;max-height:100%;min-height:0;min-width:0;display:block;object-fit:contain}
+#stage[data-b=dark]{background:#14171B}#stage[data-b=own]{background:var(--own,#3A6EA5)}
+#stage[data-b=photo]{background:radial-gradient(60% 50% at 18% 20%,#F6C98A,transparent),radial-gradient(50% 60% at 84% 14%,#5E8FB8,transparent),radial-gradient(70% 60% at 70% 90%,#2F5D50,transparent),radial-gradient(60% 70% at 10% 92%,#B8573C,transparent),#7C8E86}
+#cue{position:absolute;top:16px;right:16px;display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:5px 12px 5px 8px;border-radius:99px;background:rgba(18,20,22,.78);color:#fff;opacity:0}#cue i{width:14px;height:14px;border-radius:50%;background:#FF7A4F}
+#say{position:absolute;inset:auto 16px 16px;text-align:center;font-size:14px}#say:not(:empty){padding:10px 14px;border-radius:10px;background:var(--card);color:var(--ink)}
+#strip{position:relative;display:flex;margin-top:12px;overflow-x:auto;background:var(--base);border-radius:8px;padding:15px 0;touch-action:pan-x;cursor:pointer;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}
+#strip .perf{position:absolute;left:0;height:7px;background:repeating-linear-gradient(90deg,var(--perf) 0 9px,transparent 9px 18px);opacity:.85;pointer-events:none}
+.clip{position:relative;flex:1 0 58px;height:64px;border-left:2px solid var(--base);background:#3A3734 center/auto 100% repeat-x;overflow:hidden}.clip b{position:absolute;left:0;bottom:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px;font-weight:600;padding:2px 7px;background:rgba(20,19,18,.82);color:#fff}.clip.on b{background:var(--mark);color:#fff}
+@media(prefers-color-scheme:dark){.clip.on b{color:#1A0E09}}
+.clip i{position:absolute;top:0;width:9px;height:9px;margin-left:-4px;border-radius:50%;background:#FF7A4F;border:2px solid #23211F}
+#head{position:absolute;top:0;bottom:0;left:0;width:3px;margin-left:-1px;background:#FF7A4F;pointer-events:none;will-change:transform}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);min-height:40px;padding:0 14px;border-radius:9px;cursor:pointer}button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}button.wait{border-style:dashed;border-color:var(--mark);color:var(--mark)}:focus-visible{outline:3px solid #3D83F6;outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:20px}.group{display:flex}.group button{border-radius:0;margin-left:-1px;font-size:14px;padding:0 12px}.group button:first-child{border-radius:9px 0 0 9px;margin:0}.group button:last-of-type{border-radius:0 9px 9px 0}
+#own{appearance:none;-webkit-appearance:none;width:40px;height:40px;padding:0;border:1px solid var(--line);border-radius:9px;background:none;cursor:pointer;overflow:hidden}#own::-webkit-color-swatch-wrapper{padding:5px}#own::-webkit-color-swatch{border:0;border-radius:5px}
+#lines{margin-top:14px;display:grid;gap:10px}#lines div{display:grid;grid-template-columns:minmax(96px,max-content) minmax(0,1fr);gap:4px 14px;align-items:center}#lines p{color:var(--sub);overflow-wrap:anywhere}#lines button{font-weight:600}
+#about{margin-top:18px;color:var(--sub);max-width:68ch}#about h1{font-size:22px;font-weight:650;letter-spacing:-.01em;color:var(--ink);line-height:1.25}#trail{margin-top:14px;color:var(--sub);font-size:14px;min-height:1.45em;white-space:nowrap;overflow:hidden;direction:rtl;text-align:left}#trail span{unicode-bidi:plaintext}
+#list{display:grid;gap:10px;max-height:calc(100vh - 40px);overflow:auto;position:sticky;top:20px;padding:3px}#list button{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;text-align:left;padding:6px;line-height:1.25;font-size:14px;min-height:0}#list img{width:56px;height:56px;object-fit:contain;border-radius:6px;background:repeating-conic-gradient(#D5DADD 0 25%,#fff 0 50%) 0 0/14px 14px}
+#drop{position:relative;border:1px dashed var(--line);border-radius:9px;padding:12px;font-size:14px;color:var(--sub);cursor:pointer;display:block}#drop input{position:absolute;opacity:0;width:1px;height:1px}#drop:focus-within{outline:3px solid #3D83F6}body.over #drop{border-color:var(--mark);color:var(--mark)}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr);padding:12px;gap:16px}#stage{height:46vh}#list{position:static;display:flex;overflow-x:auto;max-height:none}#list button{flex:0 0 172px}#drop{flex:0 0 200px}#lines div{grid-template-columns:minmax(0,1fr)}#lines button{justify-self:start}}
+</style></head><body>
+<main><section><div id="stage" data-b="light"><span id="cue" aria-hidden="true"><i></i><span></span></span><p id="say" role="status"></p></div>
+<div id="strip" role="slider" tabindex="0" aria-label="Place in the film" aria-valuemin="0"></div><p id="trail" aria-hidden="true"></p>
+<div id="lines"></div>
+<div class="row"><button id="run" aria-pressed="false">Pause</button><div class="group" id="when" role="group" aria-label="When another timeline begins"><button data-v="wait">When the clip ends</button><button data-v="now">At once</button></div><div class="group" id="speed" role="group" aria-label="Speed"><button data-v=".25">¼</button><button data-v=".5">½</button><button data-v="1">1×</button><button data-v="2">2×</button></div><div class="group" id="bg" role="group" aria-label="What lies behind the film"><button data-v="light">Light</button><button data-v="dark">Dark</button><button data-v="photo">Photo</button></div><input id="own" type="color" value="#3a6ea5" aria-label="A colour of your own behind the film"></div>
+<div id="about"></div></section>
+<nav id="list" aria-label="Films"><label id="drop"><input type="file" accept="video/mp4,.mp4">Try another mp4: drop it here or choose one</label></nav></main>
+<script>/* The timeline of a film: checks a tag and says what plays next. Used by the tool and by the page that tries films.
+   The players for iOS and Android do exactly the same, and ios/Tests/GertieTests/Films/timelines.json holds them to it. */
+(function (root) {
+const FOREVER = Infinity, LIMITS = { clips: 256, timelines: 64, steps: 2000, deep: 8, times: 1e6, speed: [.1, 4], hold: 3600, cues: 256, bytes: 65536, nested: 24 };
+const NAME = /^[A-Za-z][A-Za-z0-9_-]{0,63}$/, KINDS = ['play', 'repeat', 'pick', 'hold', 'go'], TAKES = { times: ['play', 'repeat'], speed: ['play'] };
+const bad = m => { throw Error(m); };
+const whole = (v, what, lo = 0, hi = 1e8) => Number.isInteger(v) && v >= lo && v <= hi ? v : bad(what);
+const isMap = v => v && typeof v === 'object' && !Array.isArray(v), map = () => Object.create(null); // without a prototype, because names are its keys and "constructor" is a good name
+const shallow = (v, d = 0) => { if (d > LIMITS.nested) bad('not readable'); if (v && typeof v === 'object') for (const x of Object.values(v)) shallow(x, d + 1); };
+/** Only waiting, whatever chance decides */
+const idle = s => !!s.hold || !!(s.repeat || s.pick)?.every(idle);
+
+/** The tag in the bytes of a comment, or null when the comment is something else. One that begins as a tag and is damaged, too long or not UTF-8 is an error, never a plain video */
+function read(bytes) {
+  const start = Array.from(bytes.subarray(0, LIMITS.bytes + 1), c => String.fromCharCode(c)).join(''); if (!/^[ \t\r\n]*\{/.test(start) || !start.includes('"gertie"')) return null;
+  if (bytes.length > LIMITS.bytes) bad('not readable: longer than ' + LIMITS.bytes + ' bytes'); let s; try { s = new TextDecoder('utf-8', { fatal: true, ignoreBOM: true }).decode(bytes); } catch { bad('not readable: not UTF-8'); } return parse(s);
+}
+
+/** Reads a tag of version 1 or 2. Throws when a player would refuse it */
+function parse(o) {
+  if (typeof o === 'string') { if (new TextEncoder().encode(o).length > LIMITS.bytes) bad('not readable'); try { o = JSON.parse(o); } catch { bad('not readable'); } }
+  if (!isMap(o)) bad('not readable'); shallow(o);
+  if (whole(o.gertie, 'gertie') !== 1 && o.gertie !== 2) bad('made for a newer version: ' + o.gertie);
+  const t = { version: o.gertie, fps: whole(o.fps, 'fps', 1, 120), clips: map(), timelines: map(), cues: map(), stills: map(), color: null, mask: null, ink: ['light', 'dark'].includes(o.ink) ? o.ink : null };
+  for (const k of ['color', 'mask']) if (o[k] != null) { const a = o[k]; if (!Array.isArray(a) || a.length !== 4) bad(k); a.forEach((v, i) => whole(v, k, i > 1 ? 1 : 0, 8192)); t[k] = a; }
+  if (t.mask) { const [x, y, w, h] = t.mask, c = t.color; if (!c) bad('a mask without color'); if (x < c[0] + c[2] && c[0] < x + w && y < c[1] + c[3] && c[1] < y + h) bad('mask and color overlap'); }
+  const named = (o, what) => { for (const k of Object.keys(o)) if (!NAME.test(k)) bad(`the name "${k.slice(0, 80)}" in ${what}: letters, digits, - and _, a letter first, 64 at most`); return o; };
+  const span = (a, k) => { if (!Array.isArray(a) || a.length !== 2) bad(k); whole(a[0], k); whole(a[1], k); if (a[0] >= a[1]) bad(k); return a; };
+  if (o.gertie === 1) {
+    for (const k of ['intro', 'loop']) if (o[k] != null) t.clips[k] = span(o[k], k);
+    if (!t.clips.intro && !t.clips.loop) bad('neither intro nor loop');
+    t.timelines.main = [t.clips.intro && { play: 'intro', times: [1, 1], speed: 1 }, t.clips.loop && { play: 'loop', times: [FOREVER, FOREVER], speed: 1 }].filter(Boolean);
+    return t;
+  }
+  if (!isMap(o.clips) || !Object.keys(o.clips).length || Object.keys(o.clips).length > LIMITS.clips) bad('clips'); named(o.clips, 'clips');
+  for (const k in o.clips) t.clips[k] = span(o.clips[k], 'clip ' + k);
+  const names = isMap(o.timelines) ? Object.keys(o.timelines) : []; if (!names.includes('main')) bad('no timeline called main'); if (names.length > LIMITS.timelines) bad('timelines'); named(o.timelines, 'timelines');
+  let n = 0, id = 0;
+  const times = (v, or, k) => v == null ? [or, or] : v === 'forever' ? [FOREVER, FOREVER] : Array.isArray(v) ? v.length === 2 && whole(v[0], k, 1, LIMITS.times) <= whole(v[1], k, 1, LIMITS.times) ? v : bad(k) : [whole(v, k, 1, LIMITS.times), v];
+  const seconds = (v, k) => { const a = Array.isArray(v) ? v : [v, v]; if (a.length !== 2 || a.some(x => typeof x !== 'number' || !(x >= 0 && x <= LIMITS.hold)) || a[0] > a[1]) bad(k); return a; };
+  const list = (a, where, deep) => { if (!Array.isArray(a) || !a.length) bad(where + ' is empty'); if (deep > LIMITS.deep) bad(where + ' is nested too deeply'); return a.map(s => step(s, where, deep)); };
+  const step = (s, where, deep) => {
+    if (++n > LIMITS.steps) bad('too many steps'); if (typeof s === 'string') s = { play: s }; if (!isMap(s)) bad('a step of ' + where);
+    const kind = KINDS.filter(k => Object.hasOwn(s, k)); if (kind.length !== 1) bad('a step of ' + where);
+    for (const k in TAKES) if (Object.hasOwn(s, k) && (s[k] === null || !TAKES[k].includes(kind[0]))) bad(`${k} in ${where}: ${s[k] === null ? 'it is null' : `only ${TAKES[k].join(' and ')} can have it`}`);
+    if (kind[0] === 'play') { if (!(typeof s.play === 'string' && Object.hasOwn(t.clips, s.play))) bad(where + ' plays an unknown clip'); const v = s.speed ?? 1; if (typeof v !== 'number' || !(v >= LIMITS.speed[0] && v <= LIMITS.speed[1])) bad('speed in ' + where); return { play: s.play, times: times(s.times, 1, 'times in ' + where), speed: v }; }
+    if (kind[0] === 'repeat') { const r = { repeat: list(s.repeat, where, deep + 1), times: times(s.times, FOREVER, 'times in ' + where) }; r.stuck = r.times[0] === FOREVER && r.repeat.every(idle); return r; } // stuck: one wait without end
+    if (kind[0] === 'pick') return { pick: list(s.pick, where, deep + 1), id: id++ };
+    if (kind[0] === 'hold') return { hold: seconds(s.hold, 'hold in ' + where) };
+    if (!names.includes(s.go)) bad(where + ' goes to an unknown timeline'); return { go: s.go };
+  };
+  for (const k of names) t.timelines[k] = list(o.timelines[k], k, 1);
+  if (o.cues != null) { if (!isMap(o.cues) || Object.keys(o.cues).length > LIMITS.cues) bad('cues'); named(o.cues, 'cues'); for (const k in o.cues) { const a = [].concat(o.cues[k]); if (!a.length || a.length > LIMITS.cues) bad('cue ' + k); t.cues[k] = a.map(v => whole(v, 'cue ' + k)); } }
+  if (o.stills != null) { if (!isMap(o.stills)) bad('stills'); for (const k in o.stills) { if (!names.includes(k)) bad('a still for an unknown timeline'); t.stills[k] = whole(o.stills[k], 'still ' + k); } }
+  return t;
+}
+
+/** The tag may only name frames that are there, and clips have to begin at a key frame and end before one, or at the end.
+    keys: the frames at which a group begins, in order. n: how many frames there are */
+function check(t, n, keys, width, height) {
+  const at = new Set([...keys, n]);
+  for (const k in t.clips) { const [a, b] = t.clips[k]; if (b > n) bad('frames that are not there'); if (!at.has(a) || !at.has(b)) bad(`clip ${k} is cut where there is no key frame`); }
+  for (const v of [...Object.values(t.cues).flat(), ...Object.values(t.stills)]) if (v >= n) bad('frames that are not there');
+  for (const r of [t.color, t.mask]) if (r && (r[0] + r[2] > width || r[1] + r[3] > height)) bad('pixels that are not there');
+}
+
+/** Follows a timeline. next() gives { clip, from, to, speed } or { hold: seconds }, Infinity for a wait without end, with `timeline` and `first` when a timeline has just begun; null at the end */
+class Playhead {
+  constructor(tag, name = 'main', random = Math.random) { this.tag = tag; this.random = random; this.last = map(); this.start(name); }
+  start(name) { this.name = name; this.first = true; this.stack = [{ steps: this.tag.timelines[name], i: 0, left: 1 }]; this.over = false; }
+  count([a, b]) { return a === b ? a : a + Math.min(b - a, Math.floor(this.random() * (b - a + 1))); }
+  next() {
+    for (let quiet = 0; quiet < 1000; quiet++) { // a timeline that never shows anything ends here
+      const f = this.stack.at(-1); if (!f) break;
+      if (f.i >= f.steps.length) { f.left--; if (f.left > 0) f.i = 0; else this.stack.pop(); continue; }
+      const s = f.steps[f.i];
+      if (f.play) { f.i++; const [from, to] = this.tag.clips[s.play]; return this.out({ clip: s.play, from, to, speed: s.speed }); }
+      if (s.stuck) return this.out({ hold: FOREVER }); // and the same again, whoever asks
+      f.i++; this.enter(s); if (s.hold && this.waits != null) { const h = this.waits; this.waits = null; if (h > 0) return this.out({ hold: h }); }
+    }
+    this.over = true; this.stack = []; return null;
+  }
+  enter(s) {
+    if (s.play) this.stack.push({ steps: [s], i: 0, left: this.count(s.times), play: true });
+    else if (s.repeat) this.stack.push({ steps: s.repeat, i: 0, left: this.count(s.times) });
+    else if (s.pick) { const n = s.pick.length, l = this.last[s.id]; let k = 0; if (n > 1) { const m = l == null ? n : n - 1; k = Math.min(m - 1, Math.floor(this.random() * m)); if (l != null && k >= l) k++; } this.last[s.id] = k; this.stack.push({ steps: [s.pick[k]], i: 0, left: 1 }); }
+    else if (s.hold) this.waits = s.hold[0] === s.hold[1] ? s.hold[0] : s.hold[0] + this.random() * (s.hold[1] - s.hold[0]);
+    else if (s.go) this.start(s.go);
+  }
+  out(r) { r.timeline = this.name; r.first = this.first; this.first = false; return r; }
+}
+
+/** The frame that stands for a timeline when nothing should move: what the file says, or the beginning of its first endless loop, or its last frame. Where it waits without end, the picture that stands there */
+function still(t, name = 'main') {
+  if (name in t.stills) return t.stills[name];
+  const endless = s => s.times && s.times[0] === FOREVER, least = Math.min(...Object.values(t.clips).map(c => c[0])), first = l => { for (const s of l) { if (s.stuck) return last ?? least; if (s.play) return t.clips[s.play][0]; const r = first(s.repeat || s.pick || []); if (r != null) return r; } return null; };
+  const seen = new Set(); let last = null;
+  const walk = name => {
+    if (seen.has(name)) return null; seen.add(name); if (name in t.stills) return t.stills[name];
+    const go = l => { for (const s of l) { if (s.stuck) return last ?? least; if (endless(s)) { const r = s.play ? t.clips[s.play][0] : first(s.repeat); if (r != null) return r; } if (s.play) last = t.clips[s.play][1] - 1; else if (s.go) return walk(s.go); else if (s.repeat || s.pick) { const r = go(s.repeat || s.pick.slice(0, 1)); if (r != null) return r; } } return null; };
+    return go(t.timelines[name]);
+  };
+  const f = walk(name); return f ?? last ?? least;
+}
+
+/** How long a timeline takes at least, in seconds: the lower end of every range, and the first of every choice. Infinity when it does not end by itself */
+function lasts(t, name = 'main') {
+  const seen = new Set([name]); let over = false;
+  const walk = l => { let sum = 0; for (const s of l) { if (over) break;
+    if (s.play) { const [a, b] = t.clips[s.play]; sum += (b - a) / (t.fps * s.speed) * s.times[0]; over = s.times[0] === FOREVER; }
+    else if (s.repeat) { const one = walk(s.repeat); if (over) sum += one; else if (s.times[0] === FOREVER) { sum = FOREVER; over = true; } else sum += one * s.times[0]; }
+    else if (s.pick) sum += walk([s.pick[0]]); else if (s.hold) sum += s.hold[0]; else { sum += seen.has(s.go) ? FOREVER : (seen.add(s.go), walk(t.timelines[s.go])); over = true; }
+  } return sum; };
+  return walk(t.timelines[name]);
+}
+
+/** inside: every pair of clips that can follow one another in the timelines, also a clip and itself. heads: the clips each timeline can begin with.
+    Walks as a player does: past waits, through "go", round every repeat, into every pick but not twice the same way. What no player reaches is not in it */
+function joins(t) {
+  let id = 0; const tops = map(), tree = (steps, up) => { const l = { id: id++, steps, up }; l.inner = steps.map((s, i) => (s.repeat ? [s.repeat] : s.pick ? s.pick.map(x => [x]) : []).map((x, n) => tree(x, { l, i, s, n }))); return l; };
+  for (const k in t.timelines) tops[k] = tree(t.timelines[k], null);
+  const key = ([l, i]) => l.id + ' ' + i;
+  // the places of the clips that can be shown next, seen from a place
+  const next = from => {
+    // [list, step, what the picks on the way chose last]: a place inside a pick knows which way it came
+    const seen = new Set(), out = [], came = {}, todo = [[...from, came]]; for (let u = from[0].up; u; u = u.l.up) if (u.s.pick) came[u.s.id] ??= u.n;
+    for (let p; p = todo.pop();) {
+      const [l, i, w] = p, s = l.steps[i], k = key(p) + JSON.stringify(w); if (seen.has(k)) continue; seen.add(k);
+      if (!s) { if (!l.up) continue; const u = l.up; if (u.s.repeat && u.s.times[1] > 1) todo.push([l, 0, w]); if (!u.s.repeat || u.s.times[0] !== FOREVER) todo.push([u.l, u.i + 1, w]); }
+      else if (s.play) out.push([l, i]); else if (s.go) todo.push([tops[s.go], 0, w]); else if (s.hold) todo.push([l, i + 1, w]); else l.inner[i].forEach((x, n) => { if (s.repeat) todo.push([x, 0, w]); else if (n !== w[s.id] || s.pick.length < 2) todo.push([x, 0, { ...w, [s.id]: n }]); });
+    }
+    return out;
+  };
+  const clip = ([l, i]) => l.steps[i].play, pairs = new Map(), add = (a, b) => pairs.set(a + '\u0000' + b, [a, b]), heads = map(), done = new Set(), todo = [];
+  for (const k in tops) { const h = next([tops[k], 0]); heads[k] = new Set(h.map(clip)); todo.push(...h); }
+  for (let p; p = todo.pop();) {
+    if (done.has(key(p))) continue; done.add(key(p)); const [l, i] = p, s = l.steps[i];
+    if (s.times[1] > 1) add(s.play, s.play); if (s.times[0] === FOREVER) continue;
+    for (const q of next([l, i + 1])) { add(s.play, clip(q)); todo.push(q); }
+  }
+  return { inside: [...pairs.values()], heads };
+}
+
+/** A timeline in words, for people and agents */
+const words = l => l.map(s => { const n = s.times && (s.times[0] === FOREVER ? ' forever' : s.times[0] === s.times[1] ? s.times[0] > 1 ? ` ${s.times[0]} times` : '' : ` ${s.times[0]} to ${s.times[1]} times`), v = a => a[0] === a[1] ? a[0] + ' s' : `${a[0]} to ${a[1]} s`; return s.play ? s.play + n + (s.speed !== 1 ? ` at speed ${s.speed}` : '') : s.repeat ? `(${words(s.repeat)})${n}` : s.pick ? `one of (${s.pick.map(x => words([x])).join(' | ')})` : s.hold ? `hold ${v(s.hold)}` : `go to ${s.go}`; }).join(', ');
+
+const api = { NAME, KINDS, TAKES, read, parse, check, Playhead, still, lasts, joins, words };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Timeline = api;
+})(typeof window === 'undefined' ? globalThis : window);
+</script><script>/* A film in the browser and in the tool. strip() reads the mp4 as the players do: frames, sizes, which groups stand alone, the tag.
+   Screen plays it on a canvas, picture for picture, with the browser's own decoder (WebCodecs), so a join between clips is no different from any other step. */
+(function (root) {
+const bad = m => { throw Error(m); };
+
+/** The strip of frames in an mp4. groups: frames that need nothing from outside. d: a Uint8Array */
+function strip(d) {
+  const v = new DataView(d.buffer, d.byteOffset, d.byteLength), u32 = i => i + 4 <= d.length ? v.getUint32(i) : bad('the file is cut off'), u16 = i => v.getUint16(i), name = i => String.fromCharCode(...d.subarray(i, i + 4));
+  const boxes = (a, b) => { const out = []; while (a + 8 <= b) { let size = u32(a), head = 8; if (size === 1) { size = u32(a + 8) * 2 ** 32 + u32(a + 12); head = 16; } else if (!size) size = b - a; if (size < head || size > b - a) break; out.push({ name: name(a + 4), a: a + head, b: a + size, size }); a += size; } return out; };
+  const find = (b, ...path) => path.reduce((b, n) => b && boxes(b.a, b.b).find(x => x.name === n), b), all = boxes(0, d.length), moov = all.find(b => b.name === 'moov'); if (!moov) bad('this is not an mp4, or it is cut off');
+  const text = m => new TextDecoder().decode(m); let raw = null;
+  const meta = find(moov, 'udta', 'meta'), list = meta && (boxes(meta.a + 4, meta.b).find(b => b.name === 'ilst') || find(meta, 'ilst')), c = list && find(list, '\u00a9cmt', 'data'); if (c && c.b - c.a > 8) raw = d.subarray(c.a + 8, c.b);
+  const traks = boxes(moov.a, moov.b).filter(b => b.name === 'trak'), kind = t => { const h = find(t, 'mdia', 'hdlr'); return h && name(h.a + 8); }, trak = traks.find(t => kind(t) === 'vide'), stbl = trak && find(trak, 'mdia', 'minf', 'stbl'); if (!stbl) bad('there is no picture in the file');
+  const get = n => find(stbl, n) || bad('the index of the file is not complete'), stsd = get('stsd'), entry = boxes(stsd.a + 8, stsd.b)[0], stsz = get('stsz'), stsc = get('stsc'), stts = get('stts'), stco = find(stbl, 'stco'), chunk = stco || get('co64'), mdhd = find(trak, 'mdia', 'mdhd'), scale = u32(mdhd.a + (d[mdhd.a] ? 20 : 12));
+  const conf = boxes(entry.a + 78, entry.b).find(b => b.name === 'avcC' || b.name === 'hvcC'), hex = i => d[i].toString(16).padStart(2, '0');
+  const n = u32(stsz.a + 8), same = u32(stsz.a + 4), m = u32(chunk.a + 4), runs = u32(stsc.a + 4), size = Array.from({ length: n }, (_, i) => same || u32(stsz.a + 12 + 4 * i)), place = []; if (!n) bad('there is no picture in the file');
+  for (let r = 0; r < runs; r++) { const from = u32(stsc.a + 8 + 12 * r), per = u32(stsc.a + 12 + 12 * r), to = r + 1 < runs ? u32(stsc.a + 20 + 12 * r) : m + 1; for (let c = from; c < to; c++) { let at = stco ? u32(chunk.a + 4 + 4 * c) : u32(chunk.a + 8 * c) * 2 ** 32 + u32(chunk.a + 4 + 8 * c); for (let k = 0; k < per && place.length < n; k++) { place.push(at); at += size[place.length - 1]; } } }
+  if (place.length < n || place.some((p, i) => p + size[i] > d.length)) bad('the file is cut off');
+  const time = []; let t = 0; for (let i = 0; i < u32(stts.a + 4); i++) for (let k = u32(stts.a + 8 + 8 * i), s = u32(stts.a + 12 + 8 * i); k-- && time.length < n;) { time.push(t); t += s; }
+  const steady = u32(stts.a + 4) === 1 || new Set(Array.from({ length: u32(stts.a + 4) - 1 }, (_, i) => u32(stts.a + 12 + 8 * i))).size === 1, ctts = find(stbl, 'ctts'); if (ctts) for (let i = 0, e = 0; e < u32(ctts.a + 4); e++) for (let k = u32(ctts.a + 8 + 8 * e), s = v.getInt32(ctts.a + 12 + 8 * e); k-- && i < n;) time[i++] += s;
+  const stss = find(stbl, 'stss'), keys = new Set(stss ? Array.from({ length: u32(stss.a + 4) }, (_, i) => u32(stss.a + 8 + 4 * i) - 1) : Array(n).keys()), index = []; Array.from({ length: n }, (_, i) => i).sort((a, b) => time[a] - time[b] || a - b).forEach((s, i) => index[s] = i);
+  // how phones note that the picture has to be turned, and an edit list, which hides pictures that are in the file. Players know only the first, and only for videos without a tag
+  const head = find(trak, 'tkhd'), mat = head && head.a + (d[head.a] ? 52 : 40), x = head ? v.getInt32(mat) : 1, y = head ? v.getInt32(mat + 4) : 0, turned = !x && y > 0 ? 90 : !x && y < 0 ? 270 : x < 0 && !y ? 180 : 0;
+  const elst = find(trak, 'edts', 'elst'), mvhd = find(moov, 'mvhd'), one = t / n, edits = []; if (elst) { const long = d[elst.a], big = i => u32(i) * 2 ** 32 + u32(i + 4), size = long ? 20 : 12, per = scale / u32(mvhd.a + (d[mvhd.a] ? 20 : 12)); for (let i = 0; i < u32(elst.a + 4); i++) { const p = elst.a + 8 + i * size, from = long ? v.getInt32(p + 8) * 2 ** 32 + u32(p + 12) : v.getInt32(p + 4), length = long ? big(p) : u32(p); if (from >= 0) edits.push({ from, to: length ? from + length * per : Infinity, usual: v.getInt32(p + size - 4) === 65536 }); } }
+  const hidden = edits.length ? time.filter(t => !edits.some(e => t >= e.from - one / 2 && t + one / 2 < e.to)).length : 0, edited = hidden > 0 || edits.length > 1 || edits.some(e => !e.usual);
+  // a group begins at a key frame when everything before it is also shown before it
+  const samples = place.map((at, i) => ({ at, size: size[i], index: index[i], key: keys.has(i) })), groups = []; let high = -1, from = 0;
+  samples.forEach((s, i) => { if (i && s.key && high === i - 1 && s.index === i) { groups.push({ first: from, end: i }); from = i; } high = Math.max(high, s.index); }); groups.push({ first: from, end: n });
+  return { width: u16(entry.a + 24), height: u16(entry.a + 26), frames: n, rate: n * scale / t, steady, samples, groups, keys: groups.map(g => g.first), turned, edited, hidden, raw, comment: raw && text(raw), bytes: d.length, others: traks.length - 1, first: all.findIndex(b => b.name === 'moov') < all.findIndex(b => b.name === 'mdat'),
+    kind: entry.name, codec: conf?.name === 'avcC' ? `avc1.${hex(conf.a + 1)}${hex(conf.a + 2)}${hex(conf.a + 3)}` : entry.name, description: conf && d.slice(conf.a, conf.b), data: s => d.subarray(s.at, s.at + s.size) };
+}
+/** The tag of a strip, or null when it is an ordinary video. Throws when it is damaged */
+const tag = (s, T = root.Timeline) => s.raw && T.read(s.raw);
+/** How an ordinary video plays: all of it, again and again */
+const plain = (s, T = root.Timeline) => T.parse({ gertie: 1, fps: Math.max(1, Math.min(120, Math.round(s.rate))), loop: [0, s.frames] });
+
+const VERT = `attribute vec2 a;varying vec2 p;void main(){p=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0,1);}`;
+const FRAG = `precision highp float;varying vec2 p;uniform sampler2D t;uniform vec4 c,m;uniform vec2 h;uniform float on;
+vec2 inside(vec4 r){return clamp(r.xy+p*r.zw,r.xy+h,r.xy+r.zw-h);}
+void main(){float s=on<.5?1.:clamp((texture2D(t,inside(m)).g-.01)/.98,0.,1.);gl_FragColor=vec4(texture2D(t,inside(c)).rgb*s,s);}`;
+
+/** Plays one film. on: { ready, timeline, clip, cue, end, frame, error }. The clock waits when a picture is late, so none is ever left out unnoticed */
+class Screen {
+  constructor(canvas, on = {}) {
+    this.canvas = canvas; this.on = on; this.speed = 1; this.t = 0; this.going = false; this.line = []; this.free = []; this.byId = new Map(); this.words = []; this.id = 0; this.late = 0;
+    const g = this.g = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true }); if (!g) bad('this browser has no WebGL');
+    const p = g.createProgram(); for (const [k, s] of [[g.VERTEX_SHADER, VERT], [g.FRAGMENT_SHADER, FRAG]]) { const x = g.createShader(k); g.shaderSource(x, s); g.compileShader(x); g.attachShader(p, x); } g.linkProgram(p); g.useProgram(p);
+    g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(p, 0, 'a'); g.linkProgram(p); g.useProgram(p); g.vertexAttribPointer(0, 2, g.FLOAT, false, 0, 0); this.at = n => g.getUniformLocation(p, n);
+    const tick = now => { if (this.dead) return; this.beat(now); this.raf = requestAnimationFrame(tick); }; this.raf = requestAnimationFrame(tick);
+  }
+  /** bytes: the whole mp4. The first picture is shown; run(true) starts it */
+  load(bytes, timeline = 'main', random) {
+    if (typeof VideoDecoder === 'undefined') bad('this browser cannot decode single pictures. Chrome, Edge, Safari 16.4 and Firefox 130 can, on https or from a file');
+    const s = this.strip = strip(bytes); this.tag = tag(s) || plain(s); root.Timeline.check(this.tag, s.frames, s.keys, s.width, s.height);
+    const c = this.tag.color || [0, 0, s.width, s.height], m = this.tag.mask, r = a => [a[0] / s.width, a[1] / s.height, a[2] / s.width, a[3] / s.height], g = this.g; this.canvas.width = c[2]; this.canvas.height = c[3]; g.viewport(0, 0, c[2], c[3]);
+    g.uniform4fv(this.at('c'), r(c)); g.uniform4fv(this.at('m'), m ? r(m) : [0, 0, 1, 1]); g.uniform2f(this.at('h'), .5 / s.width, .5 / s.height); g.uniform1f(this.at('on'), m ? 1 : 0);
+    this.cues = new Map(); for (const k in this.tag.cues) for (const f of this.tag.cues[k]) this.cues.set(f, [...(this.cues.get(f) || []), k]);
+    this.head = new root.Timeline.Playhead(this.tag, timeline, random); this.open(); this.fill();
+  }
+  open() { try { this.decoder?.close(); } catch {} this.byId.clear(); this.decoder = new VideoDecoder({ output: f => this.came(f), error: e => { this.going = false; this.on.error?.(e); } }); this.decoder.configure({ codec: this.strip.codec, description: this.strip.description, codedWidth: this.strip.width, codedHeight: this.strip.height, optimizeForLatency: true }); }
+  run(on) { this.going = on; }
+  get over() { return !!this.ended; }
+  /** Another timeline: when the clip that is playing has ended, or at once */
+  play(name, now = false) {
+    if (!Object.hasOwn(this.tag.timelines, name)) return false;
+    const e = this.shown, wait = !now && e && this.t < e.pass.end - 1e-6 && !this.ended, cut = wait ? e.pass.end : this.t;
+    for (const x of this.line) if (!(wait && x.pass === e.pass)) this.drop(x); this.line = this.line.filter(x => !x.gone); this.words = this.words.filter(w => w[0] < cut - 1e-6);
+    if (!(wait && this.pass === e.pass)) this.pass = null; this.laid = cut; this.last = this.ended = this.told = false; this.flushed = false; this.head.start(name); this.fill(); return true;
+  }
+  /** One frame, standing still */
+  still(frame) { this.going = false; for (const x of this.line) this.drop(x); this.line = []; const g = this.strip.groups.find(g => frame >= g.first && frame < g.end); this.pass = { clip: null, from: g.first, to: g.end, i: g.first, at: this.t, d: 0, end: this.t, only: frame }; this.last = true; this.flushed = false; this.fill(); }
+  drop(x) { x.gone = true; if (x.tex) { this.free.push(x.tex); x.tex = null; } }
+  fill() {
+    const AHEAD = 2; let quiet = 0; // seconds. A timeline may do nothing but wait, for ever
+    // so many pictures ahead. More when the decoder gives nothing back, some hold on to a few
+    while (this.line.length < (this.starved > 6 ? 48 : 14)) {
+      let p = this.pass;
+      if (!p || p.i >= p.to) {
+        if (this.last || this.head.over) { this.last = true; if (!this.flushed) { this.flushed = true; this.decoder.flush().catch(() => {}); } return; }
+        // far enough ahead. What the decoder still holds comes out first. Before the first picture there is no clock, so then it goes on to that one
+        if (quiet > 999 || (this.laid || 0) > this.t + AHEAD && (this.shown || this.line.length || this.waited > 999)) { if (!this.flushed) { this.flushed = true; this.decoder.flush().catch(() => {}); } if (!this.shown && !this.line.length && !this.byId.size) this.stand(); return; }
+        const r = this.head.next(), at = this.laid || 0; if (!r) { this.last = true; continue; }
+        if (r.hold != null) { this.laid = at + r.hold; if (r.first) this.words.push([at, r.timeline]); this.waited = (this.waited || 0) + 1; quiet++; continue; }
+        const d = 1 / (this.tag.fps * r.speed); p = this.pass = { clip: r.clip, timeline: r.timeline, first: r.first, from: r.from, to: r.to, i: r.from, at, d, end: at + (r.to - r.from) * d }; this.waited = 0; this.laid = p.end;
+      }
+      this.feed(p);
+    }
+  }
+  /** The next picture of a pass goes to the decoder */
+  feed(p) {
+    const s = this.strip.samples[p.i++], x = { pass: p, frame: s.index, at: p.at + (s.index - p.from) * p.d, id: ++this.id }; this.byId.set(x.id, x);
+    if (p.only == null) { let k = this.line.length; while (k && this.line[k - 1].at > x.at + 1e-9) k--; this.line.splice(k, 0, x); } else if (s.index === p.only) this.line.push(x); else x.gone = true;
+    this.decoder.decode(new EncodedVideoChunk({ type: s.key ? 'key' : 'delta', timestamp: x.id * 1000, data: this.strip.data(s) })); this.flushed = false;
+  }
+  /** A film that begins with waiting and never comes to a clip shows the picture that stands for it */
+  stand() { const f = root.Timeline.still(this.tag, this.head.name), g = this.strip.groups.find(g => f >= g.first && f < g.end), p = this.pass = { clip: null, from: g.first, to: g.end, i: g.first, at: this.t, d: 0, end: this.t, only: f }; while (p.i < p.to) this.feed(p); this.flushed = true; this.decoder.flush().catch(() => {}); }
+  /** Timelines that begin with waiting: the word is said when their time has come */
+  say(t) { while (this.words.length && this.words[0][0] <= t + 1e-6) this.on.timeline?.(this.words.shift()[1]); }
+  came(f) {
+    const x = this.byId.get(Math.round(f.timestamp / 1000)); this.byId.delete(x?.id); if (!x || x.gone) return f.close();
+    const g = this.g, t = x.tex = this.free.pop() || g.createTexture(); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, g.RGBA, g.UNSIGNED_BYTE, f); for (const [k, v] of [[g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE], [g.TEXTURE_MIN_FILTER, g.LINEAR], [g.TEXTURE_MAG_FILTER, g.LINEAR]]) g.texParameteri(g.TEXTURE_2D, k, v); f.close();
+  }
+  beat(now) {
+    const dt = Math.min(.1, (now - (this.was ?? now)) / 1000) * this.speed; this.was = now; if (!this.strip) return;
+    let t = this.t + (this.going && this.shown ? dt : 0), show = null, waits = false;
+    while (this.line.length) { const x = this.line[0]; if (x.at > t + 1e-6 && (this.shown || show)) break; if (!x.tex) { if (this.shown && this.going && x.at < t) { this.late++; t = Math.max(this.t, x.at); } waits = true; break; } this.line.shift(); if (show) this.drop(show); show = x; this.meet(x); if (!this.going) break; }
+    this.starved = waits ? (this.starved || 0) + 1 : 0; this.t = t; if (show) { if (this.shown) this.drop(this.shown); this.shown = show; this.draw(); if (!this.ready) { this.ready = true; this.on.ready?.(); } }
+    if (this.shown) this.say(t); this.fill(); if (this.last && !this.line.length && !this.ended && this.shown && t >= Math.max(this.shown.pass.end, this.laid || 0) && this.going) { this.ended = true; this.on.end?.(this.shown.pass.timeline); }
+  }
+  meet(x) { const p = x.pass; if (p.only != null) return; this.say(x.at); if (x.frame === p.from) { if (p.first) this.on.timeline?.(p.timeline); this.on.clip?.(p.clip); } this.on.frame?.(x.frame, x.at, p); for (const c of this.cues.get(x.frame) || []) this.on.cue?.(c); }
+  draw() { const g = this.g; g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.bindTexture(g.TEXTURE_2D, this.shown.tex); g.drawArrays(g.TRIANGLES, 0, 3); }
+  close() { this.dead = true; cancelAnimationFrame(this.raf); try { this.decoder?.close(); } catch {} this.g.getExtension('WEBGL_lose_context')?.loseContext(); }
+}
+
+const api = { strip, tag, plain, Screen };
+if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.Film = api;
+})(typeof window === 'undefined' ? globalThis : window);
+</script>
 <script>
-const FILMS = [{"id":"gertie","name":"gertie","variant":"","title":"Gertie","file":"files/gertie.mp4","poster":"posters/gertie.png","bytes":592304,"sha256":"2145d9e1248a33dd1a913bf57ee50fca6c00dc457c34ef3ba64a5ab260648263","tag":{"gertie":1,"fps":30,"intro":[0,120],"loop":[120,480],"color":[0,0,1170,600],"mask":[0,608,1170,300],"ink":"light"},"join":0.07,"step":1.972},{"id":"koi","name":"koi","variant":"","title":"Koi","file":"files/koi.mp4","poster":"posters/koi.png","bytes":2710211,"sha256":"f62d0bbf83999aa47a6020d2c228d9177f3b68bb1a4b72ff47886bb936d9bd88","tag":{"gertie":1,"fps":30,"intro":[0,90],"loop":[90,570],"color":[0,0,1170,600],"mask":[0,608,1170,300],"ink":"light"},"join":3.268,"step":5.202},{"id":"rain-evening","name":"rain","variant":"evening","title":"Rain on the window, evening","file":"files/rain-evening.mp4","poster":"posters/rain-evening.png","bytes":2143231,"sha256":"7041782adb1f567d63ff77cca56baa28beb9ce1d1f5496c3b3d7a46f9aa3d244","tag":{"gertie":1,"fps":30,"intro":[0,120],"loop":[120,720],"color":[0,0,1170,600],"mask":[0,608,1170,300],"ink":"light"},"join":0.315,"step":0.404},{"id":"rain-dawn","name":"rain","variant":"dawn","title":"Rain, dawn","file":"files/rain-dawn.mp4","poster":"posters/rain-dawn.png","bytes":2147351,"sha256":"d444373b98cdd2303ee055cd9a7aaa829f998e1c0b22b6da3a5fa1ec58d0aca4","tag":{"gertie":1,"fps":30,"intro":[0,120],"loop":[120,720],"color":[0,0,1170,600],"mask":[0,608,1170,300],"ink":"light"},"join":0.343,"step":0.492},{"id":"glass","name":"glass","variant":"","title":"Rolling lenses","file":"files/glass.mp4","poster":"posters/glass.png","bytes":1330295,"sha256":"1fbfcce2d906103b0ec90639378f7b0ac3780bdb9156720c949dcd94e7ada15a","tag":{"gertie":1,"fps":30,"intro":[0,90],"loop":[90,450],"color":[0,0,1074,600],"mask":[0,608,1074,300],"ink":"light"},"join":2.699,"step":2.84}];
-// The ranges and rectangles come from the list, which the export tool took out of the files themselves.
-// A page like this does what the phone libraries do, only less exactly.
-const $ = (q, e = document) => e.querySelector(q), $$ = q => [...document.querySelectorAll(q)], calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-let now = null, turn = 0, last = null; window.painted = 0; window.rounds = 0;
-function Film(h) {
-  const t = h.tag, [cx, cy, w, ht] = t.color, m = t.mask, c = document.createElement('canvas'); c.width = w; c.height = ht; const x = c.getContext('2d');
-  const video = () => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = h.file; return v; }, a = video(), b = video();
-  const start = (t.intro || t.loop)[0] / t.fps + .001, from = t.loop && t.loop[0] / t.fps + .001, rest = t.loop ? from : (t.intro[1] - 1) / t.fps + .001; let live = true, on = a;
-  const paint = v => {
-    x.globalCompositeOperation = 'copy';
-    if (m) { x.filter = 'url(#solid)'; x.drawImage(v, m[0], m[1] + .5, m[2], m[3] - 1, 0, 0, w, ht); x.filter = 'none'; x.globalCompositeOperation = 'source-in'; }
-    x.drawImage(v, cx, cy, w, ht, 0, 0, w, ht); window.painted++;
-  };
-  const follow = v => { const f = () => { if (live && v === on) { paint(v); if (!v.ended) v.requestVideoFrameCallback(f); } }; v.requestVideoFrameCallback(f); };
-  // two players take turns, the second already waits at the first picture of the loop
-  if (t.loop) { const pass = (p, q) => p.onended = () => { if (!live) return; on = q; follow(q); q.play(); p.currentTime = from; window.rounds++; }; pass(a, b); pass(b, a); }
-  const seek = (v, s) => new Promise(y => { v.onseeked = y; v.currentTime = s; });
-  return {
-    c, stop() { live = false; for (const v of [a, b]) { v.pause(); v.removeAttribute('src'); v.load(); } },
-    go: () => new Promise((y, n) => { a.onerror = () => n(Error('this browser cannot play it')); a.onloadeddata = async () => { a.onloadeddata = null; if (t.loop) b.currentTime = from; await seek(a, calm ? rest : start); paint(a); y(); if (!calm) { follow(a); a.play(); } }; }),
-  };
+const FILMS = [{"id":"mascot","title":"Hermit","note":"For an empty state or an assistant. It rests by chance, is glad about a tap, thinks for as long as the app works, and sleeps when nobody is there","file":"files/mascot.mp4","width":720,"height":720,"seconds":37,"bytes":2191150,"timelines":["main","rest","tap","think","answer","sleep","wake"],"cues":["land","hello","click","shine","tick","aha","asleep","awake"],"poster":"posters/mascot.png","sha256":"4b6c5e9878e7f02301c16b489fa129c6f7f3805ef0f55e97c6bb8d1cf47a35e9","made":"c6ec999eeca41888"},{"id":"tour","title":"House, boat, beach","note":"Three pages of a first visit, made from the same eight pieces. Forward with \"two\" and \"three\", back with \"back_two\" and \"back_one\". \"one\" builds the first page from nothing","file":"files/tour.mp4","width":1080,"height":1080,"seconds":22,"bytes":2166126,"timelines":["main","one","two","three","back_two","back_one","at_home","at_sea","at_the_beach"],"cues":["turn"],"poster":"posters/tour.png","sha256":"679e895d34df5dc78dac67470eab81ba5fa724a1e6c9dab363ded99b9ae06bbd","made":"121a473336caa66e"},{"id":"day","title":"A day at the pool","note":"One place from morning to night, for a header, a widget or a background. The app says which hour it is","file":"files/day.mp4","width":1170,"height":900,"seconds":52,"bytes":6173277,"timelines":["main","morning","noon","evening","night","wholeDay"],"cues":["splash","lights"],"poster":"posters/day.png","sha256":"d68317f18208a302adf7f5258959418cdaa9cfc17039c41fd6d3d72e4e6aa6d8","made":"d364ea4bec5bec99"},{"id":"send","title":"In the hole","note":"While something is sent or saved: \"work\" rolls for as long as it takes, then \"done\" or \"fail\"","file":"files/send.mp4","width":600,"height":600,"seconds":12,"bytes":981938,"timelines":["main","rest","work","done","fail","reset","back","again"],"cues":["start","done","pop","fail"],"poster":"posters/send.png","sha256":"aebd08e304e7406ace03729190f486664ef8f182096bd692cb7f8a85380a4a86","made":"2f475f65a04ecbe8"},{"id":"player","title":"A ball and seven rings","note":"For a music, sleep or focus screen. \"play\" is 60 beats a minute, \"sleep\" half of that, and \"pause\" comes to rest","file":"files/player.mp4","width":1080,"height":1080,"seconds":18,"bytes":3003227,"timelines":["main","calm","play","playing","sleep","pause"],"cues":["beat"],"poster":"posters/player.png","sha256":"ee7e8b7e8763c31339e13617bb9403ad6598182b06c664940f9b2541b5d20a72","made":"7f3e57a72910f67c"},{"id":"splash","title":"Slats","note":"A start screen. The app puts its own content behind it at the cue \"through\", when the slats open","file":"files/splash.mp4","width":780,"height":1688,"seconds":10.3,"bytes":1158345,"timelines":["main","wait","leave"],"cues":["ready","through"],"poster":"posters/splash.png","sha256":"dcd8aa475d61ba365e62e4e22859f5b6f24138abcdc2112ef2e6ac3cbd7f362d","made":"66d007bdd66d1004"}];
+const $ = q => document.querySelector(q), make = (n, o = {}, ...c) => { const e = Object.assign(document.createElement(n), o); e.append(...c); return e; }, calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let film = null, turn = 0, late = 'wait', speed = 1, going = !calm, asked = null, scrub = false, clips = {};
+const waiting = {}; function gertieFile(id, text) { waiting[id]?.(Uint8Array.from(atob(text), c => c.charCodeAt(0))); delete waiting[id]; }
+// a page that was opened as a file may not read the films beside it, but it may run a script that carries one
+const bytesOf = f => location.protocol === 'file:' ? new Promise((y, n) => { waiting[f.id] = y; document.head.append(make('script', { src: 'look/page/' + f.id + '.js', onload() { this.remove(); }, onerror() { n(Error('This page was opened as a file and cannot read the film. Run "gertie.cjs page", or drop the mp4 here')); } })); }) : fetch(f.file).then(r => r.ok ? r.arrayBuffer() : Promise.reject(Error('The film is not there: ' + f.file))).then(b => new Uint8Array(b));
+const say = t => { $('#say').textContent = t || ''; }, press = (q, v) => { for (const b of document.querySelectorAll(q + ' button')) b.setAttribute('aria-pressed', b.dataset.v === v); }, playing = () => { $('#run').textContent = going ? 'Pause' : 'Play'; };
+function place(frame, clip) { const c = clips[clip]; if (!c) return; const x = c.e.offsetLeft + (frame - c.from + .5) / (c.to - c.from) * c.e.offsetWidth, s = $('#strip'); $('#head').style.transform = `translateX(${x}px)`; s.setAttribute('aria-valuenow', frame); s.setAttribute('aria-valuetext', `${clip}, frame ${frame}`); if (s.scrollWidth > s.clientWidth + 2 && !scrub && (x < s.scrollLeft + 20 || x > s.scrollLeft + s.clientWidth - 20)) s.scrollLeft = x - 60; }
+const trail = [];
+function open(bytes, info) {
+  const canvas = make('canvas'), me = turn, tag = {}, f = new Film.Screen(canvas, {
+    ready() { if (me !== turn) return; const old = film; film = window.film = f; old?.close(); old?.canvas.remove(); $('#stage').prepend(canvas); say(); if (calm && !going) stand(Timeline.still(f.tag)); },
+    timeline(n) { asked = null; for (const b of document.querySelectorAll('#lines button')) { b.setAttribute('aria-pressed', b.dataset.v === n); b.classList.remove('wait'); } },
+    clip(n) { trail.push(n); if (trail.length > 24) trail.shift(); $('#trail span').textContent = trail.join('  ›  '); for (const k in clips) clips[k].e.classList.toggle('on', k === n); },
+    cue(n) { const c = $('#cue'); c.lastChild.textContent = n; c.getAnimations().forEach(a => a.cancel()); c.animate([{ opacity: 1 }, { opacity: 1, offset: .5 }, { opacity: 0 }], 900); },
+    frame(n, at, p) { place(n, p.clip); }, end(n) { trail.push('end'); $('#trail span').textContent = trail.join('  ›  '); }, error(e) { say('The browser cannot decode this film: ' + e.message); },
+  });
+  try { f.speed = speed; f.load(bytes); } catch (e) { f.close(); throw e; } f.run(going); trail.length = 0; asked = null; scrub = false;
+  // the strip, with a picture from the middle of every clip
+  const t = f.tag, s = $('#strip'); clips = {}; s.replaceChildren(...Object.entries(t.clips).sort((a, b) => a[1][0] - b[1][0]).map(([k, [from, to]]) => { const e = make('div', { className: 'clip', title: `${k}: ${+((to - from) / t.fps).toFixed(2)} s, frames ${from} to ${to - 1}` }, make('b', { textContent: k })); e.style.flexGrow = to - from; for (const [c, l] of Object.entries(t.cues)) for (const v of l) if (v >= from && v < to) { const i = make('i', { title: 'cue: ' + c }); i.style.left = (v - from + .5) / (to - from) * 100 + '%'; e.append(i); } clips[k] = { e, from, to }; return e; }), ...['3px', 'calc(100% - 10px)'].map(top => { const p = make('span', { className: 'perf' }); p.style.top = top; return p; }), make('span', { id: 'head' }));
+  for (const p of s.querySelectorAll('.perf')) p.style.width = s.scrollWidth + 'px'; s.setAttribute('aria-valuemax', f.strip.frames - 1); thumbs(bytes, Object.entries(clips), me);
+  $('#lines').replaceChildren(...Object.entries(t.timelines).map(([k, l]) => { const b = make('button', { textContent: k, onclick() { ask(k); } }); b.dataset.v = k; b.setAttribute('aria-pressed', false); return make('div', {}, b, make('p', { textContent: Timeline.words(l) })); }));
+  const [w, h] = t.color ? t.color.slice(2) : [f.strip.width, f.strip.height]; $('#about').replaceChildren(make('h1', { textContent: info.title }), make('p', { textContent: [info.note && info.note.replace(/\.?$/, '.'), `${w} × ${h}, ${+(f.strip.frames / f.strip.rate).toFixed(2)} s at ${t.fps} pictures a second, ${(bytes.length / 1e6).toFixed(2)} MB.`, !f.strip.comment?.includes('"gertie"') && 'It has no tag, so all of it repeats.'].filter(Boolean).join(' ') })); playing();
 }
-const span = (r, f) => `frames ${r[0]} to ${r[1]} (${+((r[1] - r[0]) / f).toFixed(1)} s)`;
-async function show(h) {
-  last = h; const me = ++turn, f = Film(h);
-  for (const b of $$('#list [data-id]')) b.setAttribute('aria-pressed', b.dataset.id === h.id);
-  for (const p of $$('#list .p')) p.setAttribute('aria-pressed', p.dataset.name === h.name);
-  try { await f.go(); } catch (e) { if (me === turn) $('#say').textContent = h.title + ': ' + e.message; f.stop(); return; }
-  if (me !== turn) { f.stop(); return; }
-  const box = $('.film'); box.style.aspectRatio = h.tag.color[2] + '/' + h.tag.color[3]; f.c.style.opacity = 0; box.append(f.c); f.c.getBoundingClientRect(); f.c.style.opacity = 1;
-  const old = now; now = f; if (old) { old.c.style.opacity = 0; setTimeout(() => { old.stop(); old.c.remove(); }, 420); }
-  window.shown = h.id; const t = h.tag, b = document.createElement('b'); b.textContent = h.title;
-  $('#say').replaceChildren(b, document.createElement('br'), (h.bytes / 1e6).toFixed(1) + ' MB. ' + (t.intro ? 'Once: ' + span(t.intro, t.fps) + '. ' : '') + (t.loop ? 'Again and again: ' + span(t.loop, t.fps) + '.' : 'Then it stays on the last picture.'));
+async function thumbs(bytes, list, me) {
+  const c = make('canvas'); let next; const f = new Film.Screen(c, { ready() {} }), small = make('canvas'), x = small.getContext('2d');
+  try { f.load(bytes); for (const [, k] of list) { if (me !== turn) break; { const mid = (k.from + k.to) >> 1; f.still(mid); await new Promise((y, n) => { const t = performance.now(), go = () => f.shown?.pass.only === mid ? y() : performance.now() - t > 3000 ? n() : setTimeout(go, 8); go(); }); small.height = 128; small.width = Math.max(1, Math.round(c.width / c.height * 128)); x.fillStyle = '#8D9296'; x.fillRect(0, 0, small.width, 128); x.drawImage(c, 0, 0, small.width, 128); k.e.style.backgroundImage = `url(${small.toDataURL()})`; } } } catch {} f.close();
 }
-const by = new Map(); for (const h of FILMS) by.set(h.name, [...(by.get(h.name) || []), h]);
-for (const [name, a] of by) {
-  const d = document.createElement('div'), p = document.createElement('button'), t = document.createElement('h2'), i = document.createElement('img'); i.alt = ''; i.loading = 'lazy'; i.src = a[0].poster;
-  p.className = 'p'; p.dataset.name = name; p.setAttribute('aria-label', a[0].title); p.append(i); p.onclick = () => show(a[0]); t.textContent = a[0].title; d.append(p, t);
-  if (a.length > 1) { const v = document.createElement('div'); v.className = 'v'; for (const h of a) { const b = document.createElement('button'); b.dataset.id = h.id; b.textContent = h.variant || 'first'; b.onclick = () => show(h); v.append(b); } d.append(v); }
-  $('#list').append(d);
-}
-for (const b of $$('#bg [data-v]')) b.onclick = () => { $('#app').dataset.b = b.dataset.v; for (const q of $$('#bg [data-v]')) q.setAttribute('aria-pressed', q === b); };
-$('#bg [data-v]').click(); $('#again').onclick = () => last && show(last);
-if (FILMS.length) show(FILMS[0]); else $('#say').textContent = 'No films yet.';
+function ask(k) { if (!film) return; const now = late === 'now' || scrub; asked = now ? null : k; for (const b of document.querySelectorAll('#lines button')) b.classList.toggle('wait', b.dataset.v === asked); scrub = false; film.play(k, now); if (!going) { going = true; film.run(true); playing(); } }
+async function show(f) { turn++; const me = turn; for (const b of document.querySelectorAll('#list button')) b.setAttribute('aria-pressed', b.dataset.v === f.id); say(film ? '' : 'Loading'); try { const b = f.data || await bytesOf(f); if (me !== turn) return; if (!f.data) history.replaceState(null, '', '#' + f.id); open(b, f); } catch (e) { if (me === turn) say(e.message[0].toUpperCase() + e.message.slice(1)); } }
+const own = async file => { if (file) show({ id: '', title: file.name, note: '', data: new Uint8Array(await file.arrayBuffer()) }); };
+for (const f of [...FILMS].reverse()) { const b = make('button', { onclick() { show(f); } }, make('img', { src: f.poster, alt: '', loading: 'lazy' }), f.title); b.dataset.v = f.id; $('#list').prepend(b); }
+$('#trail').append(make('span')); $('#run').onclick = () => { if (!film) return; going = !going; if (going && scrub) { scrub = false; film.play(document.querySelector('#lines [aria-pressed=true]')?.dataset.v || 'main', true); } film.run(going); playing(); };
+const group = (q, f) => { for (const b of document.querySelectorAll(q + ' button')) b.onclick = () => { press(q, b.dataset.v); f(b.dataset.v); }; };
+group('#when', v => { late = v; }); group('#speed', v => { speed = +v; if (film) film.speed = speed; }); group('#bg', v => { $('#stage').dataset.b = v; }); $('#own').oninput = e => { $('#stage').style.setProperty('--own', e.target.value); $('#stage').dataset.b = 'own'; press('#bg', ''); };
+press('#when', 'wait'); press('#speed', '1'); const first = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'; $('#stage').dataset.b = first; press('#bg', first);
+// on the strip: one picture, standing still
+const stand = n => { if (!film) return; n = Math.max(0, Math.min(film.strip.frames - 1, n)); going = false; scrub = true; playing(); film.still(n); const k = Object.keys(clips).find(k => n >= clips[k].from && n < clips[k].to); if (k) { for (const c in clips) clips[c].e.classList.toggle('on', c === k); place(n, k); } };
+const from = e => { const s = $('#strip'), x = e.clientX - s.getBoundingClientRect().left + s.scrollLeft; for (const k in clips) { const c = clips[k]; if (x >= c.e.offsetLeft && x < c.e.offsetLeft + c.e.offsetWidth) return stand(c.from + Math.floor((x - c.e.offsetLeft) / c.e.offsetWidth * (c.to - c.from))); } };
+$('#strip').onpointerdown = e => { if (e.pointerType === 'mouse') $('#strip').setPointerCapture(e.pointerId); from(e); }; $('#strip').onpointermove = e => { if (e.buttons && e.pointerType === 'mouse') from(e); };
+$('#strip').onkeydown = e => { const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key]; if (d) { e.preventDefault(); stand((+$('#strip').getAttribute('aria-valuenow') || 0) + d); } };
+$('#drop input').onchange = e => own(e.target.files[0]); for (const [n, on] of [['dragover', true], ['dragleave', false], ['drop', false]]) addEventListener(n, e => { e.preventDefault(); document.body.classList.toggle('over', on); if (n === 'drop') own(e.dataTransfer.files[0]); });
+document.addEventListener('visibilitychange', () => film?.run(going && !document.hidden)); addEventListener('resize', () => { for (const p of document.querySelectorAll('.perf')) { p.style.width = 0; p.style.width = $('#strip').scrollWidth + 'px'; } });
+const start = FILMS.find(f => '#' + f.id === location.hash) || FILMS[0]; if (start) show(start); else say('No films yet. Drop an mp4 here, or make one');
 </script></body></html>

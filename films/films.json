@@ -1,190 +1,164 @@
 {
- "version": 1,
+ "version": 2,
  "films": [
   {
-   "id": "gertie",
-   "name": "gertie",
-   "variant": "",
-   "title": "Gertie",
-   "file": "files/gertie.mp4",
-   "poster": "posters/gertie.png",
-   "bytes": 592304,
-   "sha256": "2145d9e1248a33dd1a913bf57ee50fca6c00dc457c34ef3ba64a5ab260648263",
-   "tag": {
-    "gertie": 1,
-    "fps": 30,
-    "intro": [
-     0,
-     120
-    ],
-    "loop": [
-     120,
-     480
-    ],
-    "color": [
-     0,
-     0,
-     1170,
-     600
-    ],
-    "mask": [
-     0,
-     608,
-     1170,
-     300
-    ],
-    "ink": "light"
-   },
-   "join": 0.07,
-   "step": 1.972
+   "id": "mascot",
+   "title": "Hermit",
+   "note": "For an empty state or an assistant. It rests by chance, is glad about a tap, thinks for as long as the app works, and sleeps when nobody is there",
+   "file": "files/mascot.mp4",
+   "width": 720,
+   "height": 720,
+   "seconds": 37,
+   "bytes": 2191150,
+   "timelines": [
+    "main",
+    "rest",
+    "tap",
+    "think",
+    "answer",
+    "sleep",
+    "wake"
+   ],
+   "cues": [
+    "land",
+    "hello",
+    "click",
+    "shine",
+    "tick",
+    "aha",
+    "asleep",
+    "awake"
+   ],
+   "poster": "posters/mascot.png",
+   "sha256": "4b6c5e9878e7f02301c16b489fa129c6f7f3805ef0f55e97c6bb8d1cf47a35e9",
+   "made": "c6ec999eeca41888"
   },
   {
-   "id": "koi",
-   "name": "koi",
-   "variant": "",
-   "title": "Koi",
-   "file": "files/koi.mp4",
-   "poster": "posters/koi.png",
-   "bytes": 2710211,
-   "sha256": "f62d0bbf83999aa47a6020d2c228d9177f3b68bb1a4b72ff47886bb936d9bd88",
-   "tag": {
-    "gertie": 1,
-    "fps": 30,
-    "intro": [
-     0,
-     90
-    ],
-    "loop": [
-     90,
-     570
-    ],
-    "color": [
-     0,
-     0,
-     1170,
-     600
-    ],
-    "mask": [
-     0,
-     608,
-     1170,
-     300
-    ],
-    "ink": "light"
-   },
-   "join": 3.268,
-   "step": 5.202
+   "id": "tour",
+   "title": "House, boat, beach",
+   "note": "Three pages of a first visit, made from the same eight pieces. Forward with \"two\" and \"three\", back with \"back_two\" and \"back_one\". \"one\" builds the first page from nothing",
+   "file": "files/tour.mp4",
+   "width": 1080,
+   "height": 1080,
+   "seconds": 22,
+   "bytes": 2166126,
+   "timelines": [
+    "main",
+    "one",
+    "two",
+    "three",
+    "back_two",
+    "back_one",
+    "at_home",
+    "at_sea",
+    "at_the_beach"
+   ],
+   "cues": [
+    "turn"
+   ],
+   "poster": "posters/tour.png",
+   "sha256": "679e895d34df5dc78dac67470eab81ba5fa724a1e6c9dab363ded99b9ae06bbd",
+   "made": "121a473336caa66e"
   },
   {
-   "id": "rain-evening",
-   "name": "rain",
-   "variant": "evening",
-   "title": "Rain on the window, evening",
-   "file": "files/rain-evening.mp4",
-   "poster": "posters/rain-evening.png",
-   "bytes": 2143231,
-   "sha256": "7041782adb1f567d63ff77cca56baa28beb9ce1d1f5496c3b3d7a46f9aa3d244",
-   "tag": {
-    "gertie": 1,
-    "fps": 30,
-    "intro": [
-     0,
-     120
-    ],
-    "loop": [
-     120,
-     720
-    ],
-    "color": [
-     0,
-     0,
-     1170,
-     600
-    ],
-    "mask": [
-     0,
-     608,
-     1170,
-     300
-    ],
-    "ink": "light"
-   },
-   "join": 0.315,
-   "step": 0.404
+   "id": "day",
+   "title": "A day at the pool",
+   "note": "One place from morning to night, for a header, a widget or a background. The app says which hour it is",
+   "file": "files/day.mp4",
+   "width": 1170,
+   "height": 900,
+   "seconds": 52,
+   "bytes": 6173277,
+   "timelines": [
+    "main",
+    "morning",
+    "noon",
+    "evening",
+    "night",
+    "wholeDay"
+   ],
+   "cues": [
+    "splash",
+    "lights"
+   ],
+   "poster": "posters/day.png",
+   "sha256": "d68317f18208a302adf7f5258959418cdaa9cfc17039c41fd6d3d72e4e6aa6d8",
+   "made": "d364ea4bec5bec99"
   },
   {
-   "id": "rain-dawn",
-   "name": "rain",
-   "variant": "dawn",
-   "title": "Rain, dawn",
-   "file": "files/rain-dawn.mp4",
-   "poster": "posters/rain-dawn.png",
-   "bytes": 2147351,
-   "sha256": "d444373b98cdd2303ee055cd9a7aaa829f998e1c0b22b6da3a5fa1ec58d0aca4",
-   "tag": {
-    "gertie": 1,
-    "fps": 30,
-    "intro": [
-     0,
-     120
-    ],
-    "loop": [
-     120,
-     720
-    ],
-    "color": [
-     0,
-     0,
-     1170,
-     600
-    ],
-    "mask": [
-     0,
-     608,
-     1170,
-     300
-    ],
-    "ink": "light"
-   },
-   "join": 0.343,
-   "step": 0.492
+   "id": "send",
+   "title": "In the hole",
+   "note": "While something is sent or saved: \"work\" rolls for as long as it takes, then \"done\" or \"fail\"",
+   "file": "files/send.mp4",
+   "width": 600,
+   "height": 600,
+   "seconds": 12,
+   "bytes": 981938,
+   "timelines": [
+    "main",
+    "rest",
+    "work",
+    "done",
+    "fail",
+    "reset",
+    "back",
+    "again"
+   ],
+   "cues": [
+    "start",
+    "done",
+    "pop",
+    "fail"
+   ],
+   "poster": "posters/send.png",
+   "sha256": "aebd08e304e7406ace03729190f486664ef8f182096bd692cb7f8a85380a4a86",
+   "made": "2f475f65a04ecbe8"
   },
   {
-   "id": "glass",
-   "name": "glass",
-   "variant": "",
-   "title": "Rolling lenses",
-   "file": "files/glass.mp4",
-   "poster": "posters/glass.png",
-   "bytes": 1330295,
-   "sha256": "1fbfcce2d906103b0ec90639378f7b0ac3780bdb9156720c949dcd94e7ada15a",
-   "tag": {
-    "gertie": 1,
-    "fps": 30,
-    "intro": [
-     0,
-     90
-    ],
-    "loop": [
-     90,
-     450
-    ],
-    "color": [
-     0,
-     0,
-     1074,
-     600
-    ],
-    "mask": [
-     0,
-     608,
-     1074,
-     300
-    ],
-    "ink": "light"
-   },
-   "join": 2.699,
-   "step": 2.84
+   "id": "player",
+   "title": "A ball and seven rings",
+   "note": "For a music, sleep or focus screen. \"play\" is 60 beats a minute, \"sleep\" half of that, and \"pause\" comes to rest",
+   "file": "files/player.mp4",
+   "width": 1080,
+   "height": 1080,
+   "seconds": 18,
+   "bytes": 3003227,
+   "timelines": [
+    "main",
+    "calm",
+    "play",
+    "playing",
+    "sleep",
+    "pause"
+   ],
+   "cues": [
+    "beat"
+   ],
+   "poster": "posters/player.png",
+   "sha256": "ee7e8b7e8763c31339e13617bb9403ad6598182b06c664940f9b2541b5d20a72",
+   "made": "7f3e57a72910f67c"
+  },
+  {
+   "id": "splash",
+   "title": "Slats",
+   "note": "A start screen. The app puts its own content behind it at the cue \"through\", when the slats open",
+   "file": "files/splash.mp4",
+   "width": 780,
+   "height": 1688,
+   "seconds": 10.3,
+   "bytes": 1158345,
+   "timelines": [
+    "main",
+    "wait",
+    "leave"
+   ],
+   "cues": [
+    "ready",
+    "through"
+   ],
+   "poster": "posters/splash.png",
+   "sha256": "dcd8aa475d61ba365e62e4e22859f5b6f24138abcdc2112ef2e6ac3cbd7f362d",
+   "made": "66d007bdd66d1004"
   }
  ]
 }

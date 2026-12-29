@@ -1,7 +1,7 @@
 {
   "name": "gertie",
-  "version": "1.0.0",
-  "description": "Makes mp4 animations for iOS and Android apps: transparency, an intro that plays once, a loop without a seam, all described inside the file",
+  "version": "2.0.0",
+  "description": "Makes mp4 animations for iOS and Android apps, drawn from an idea or from a video you have: transparency, named clips, and timelines inside the file that the app can call",
   "author": { "name": "mohamedsalahnassar" },
   "repository": "https://github.com/mohamedsalahnassar/gertie",
   "license": "MIT"

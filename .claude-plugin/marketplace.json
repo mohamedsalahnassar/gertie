@@ -1,6 +1,6 @@
 {
   "name": "gertie",
-  "description": "Animations for mobile apps in one mp4 that knows when to loop",
+  "description": "Animations for iOS and Android apps in one mp4 with a timeline inside",
   "owner": { "name": "mohamedsalahnassar" },
-  "plugins": [{ "name": "gertie", "source": "./", "description": "Makes mp4 animations with transparency, an intro and a loop for iOS and Android apps" }]
+  "plugins": [{ "name": "gertie", "source": "./", "description": "Makes mp4 animations for iOS and Android apps: transparency, named clips, and timelines that the app can call" }]
 }

@@ -1,64 +1,38 @@
 /* Scenes written as one GLSL function: vec4 scene(vec2 p). p is in points, 0,0 at the top left. It returns the colour and how solid the point is.
-   Everything that moves goes through spin, sway, pulse or drift. They end a loop exactly where it began, which is what makes the film repeat without a seam. */
+   What it can use is in kit.glsl, and in solid.glsl when it has a function map(vec3 p). */
 (function (root) {
-const HEAD = `#version 300 es
-precision highp float; precision highp int;
-out vec4 frag; in vec2 uv0;
-uniform float T;       // the clock, in seconds. The same clock in the intro and in the loop, so nothing stops in between
-uniform float Lp;      // how much of T passes in one loop
-uniform float phase;   // 0 to 1 once in a loop, below 0 in the intro
-uniform float open;    // 0 to 1 over the intro, 1 in the loop
-uniform float step_;   // for a film in steps, such as a day: 1, 2, 3 ...
-uniform vec2 size;     // of the scene, in points
-uniform float px;      // pixels to a point
-uniform vec3 col[6];   // "colors" of the recipe
-#define TAU 6.28318530718
-#define sat(v) clamp(v,0.,1.)
-float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-vec2 h2(vec2 p){return vec2(h1(p),h1(p+71.7));}
-float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h1(i),h1(i+vec2(1,0)),f.x),mix(h1(i+vec2(0,1)),h1(i+1.),f.x),f.y);}
-float ease(float t){t=sat(t);return t*t*(3.-2.*t);}
-mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
-// the nearest speed to w, in radians a second, that makes whole rounds in one loop
-float whole(float w){return sign(w)*max(1.,floor(abs(w)*Lp/TAU+.5))*TAU/Lp;}
-float spin(float w){return T*whole(w);}                                                          // an angle that keeps turning
-float sway(float w,float ph){float q=whole(w);return sin(T*q+ph)*min(1.,sqrt(abs(w/q)));}         // back and forth. Smaller when it had to become faster
-float pulse(float seconds,float ph,float sharp){return pow(.5+.5*sin(T*whole(TAU/seconds)+ph*TAU),sharp);}// mostly dark, then it swells and fades
-float drift(vec2 p,vec2 v){float s=max(phase,0.),k=s*s*(3.-2.*s),t=phase*Lp;                      // noise that streams at v points a second and still repeats
-  return k<=0.?noise(p-v*t):(mix(noise(p-v*t),noise(p-v*(t-Lp)),k)-.5)/sqrt(k*k+(1.-k)*(1.-k))+.5;}
-// slow glitter in white. No two specks keep the same time
-float glitter(vec2 p){float c=0.;for(float g=0.;g<2.;g++){float s=g<.5?31.:47.;vec2 v=p+vec2(sway(.05,g*2.)*7.+g*13.,3.*sway(.26,g*2.4)),i=floor(v/s),r=h2(i+g*57.);float k=h1(i+g*91.+4.);if(k<.42)continue;
-  vec2 e=v-(i+.5+.34*(r-.5))*s,A=abs(e);float w=pulse(8.+8.*r.x,r.y+k,7.),R=.55+.5*k,x=(2.2+5.5*k)*w+.3;
-  float f=exp(-dot(e,e)/(R*R*(1.+1.6*w)))*(.22+1.15*w)+w*(exp(-A.y*A.y/.22)*exp(-A.x/x*1.6)+exp(-A.x*A.x/.22)*exp(-A.y/x*1.6))*.62;c+=f*smoothstep(s*.5,s*.33,max(A.x,A.y));}return c;}
-`;
 const TAIL = `
-void main(){vec4 c=scene(uv0);float a=sat(c.a);vec3 k=max(c.rgb,0.);k=k/(1.+max(vec3(0),k-.86)*.6);k+=(h1(uv0*7.3+fract(T))-.5)/200.;frag=vec4(sat(k)*a,a);}`;
+void main(){vec4 c=scene(uv0);float a=sat(c.a);vec3 k=max(c.rgb,0.);if(!toned)k=k/(1.+max(vec3(0),k-.86)*.6);frag=vec4(sat(k)*a,a);}`;
 const VERT = `#version 300 es
 out vec2 uv0;uniform vec2 size;void main(){vec2 p=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);uv0=vec2(p.x*.5+.5,.5-p.y*.5)*size;gl_Position=vec4(p,0,1);}`;
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
-/** Returns a function that draws one moment and hands back its canvas. Numbers and lists of 2 to 4 numbers in params become uniforms with the same name. */
-root.glScene = function (src, r, W, H, k) {
-  const canvas = Object.assign(document.createElement('canvas'), { width: W * k, height: H * k });
-  const g = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
-  if (!g) throw Error('this Chrome has no WebGL 2');
-  const params = Object.entries(r.params || {}).filter(([, v]) => typeof v === 'number' || typeof v === 'boolean' || Array.isArray(v) && v.every(n => typeof n === 'number') && v.length > 1 && v.length < 5);
-  const names = params.map(([n, v]) => `uniform ${Array.isArray(v) ? 'vec' + v.length : 'float'} ${n};\n`).join('');
+/** Puts a program together. Throws with the line of the scene file */
+root.glProgram = function (g, vert, frag, what = '') {
   const p = g.createProgram();
-  for (const [type, text] of [[g.VERTEX_SHADER, VERT], [g.FRAGMENT_SHADER, HEAD + names + '#line 1\n' + src + TAIL]]) {
-    const x = g.createShader(type); g.shaderSource(x, text); g.compileShader(x);
-    if (!g.getShaderParameter(x, g.COMPILE_STATUS)) throw Error('the scene does not compile. Line numbers are those of the scene file:\n' + g.getShaderInfoLog(x));
-    g.attachShader(p, x);
-  }
-  g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(g.getProgramInfoLog(p));
-  g.useProgram(p); g.viewport(0, 0, canvas.width, canvas.height);
-  const at = n => g.getUniformLocation(p, n), cols = (r.colors || []).slice(0, 6).map(rgb);
-  while (cols.length < 6) cols.push([1, 1, 1]);
-  g.uniform2f(at('size'), W, H); g.uniform1f(at('px'), k); g.uniform3fv(at('col[0]'), cols.flat());
-  for (const [n, v] of params) Array.isArray(v) ? g['uniform' + v.length + 'fv'](at(n), v) : g.uniform1f(at(n), +v);
+  for (const [type, text] of [[g.VERTEX_SHADER, vert], [g.FRAGMENT_SHADER, frag]]) { const x = g.createShader(type); g.shaderSource(x, text); g.compileShader(x); if (!g.getShaderParameter(x, g.COMPILE_STATUS)) throw Error(what + g.getShaderInfoLog(x)); g.attachShader(p, x); }
+  g.linkProgram(p); if (!g.getProgramParameter(p, g.LINK_STATUS)) throw Error(what + g.getProgramInfoLog(p)); return p;
+};
+/** Returns a function that draws one moment into the framebuffer that is bound. Numbers and lists of 2 to 4 numbers in params become uniforms with the same name */
+root.glDraw = function (g, src, r, W, H, w, h, clips = Object.keys(r.clips || {})) {
+  const params = Object.entries(r.params || {}).filter(([, v]) => typeof v === 'number' || typeof v === 'boolean' || Array.isArray(v) && v.every(n => typeof n === 'number') && v.length > 1 && v.length < 5);
+  const names = params.map(([n, v]) => `uniform ${Array.isArray(v) ? 'vec' + v.length : 'float'} ${n};\n`).join(''), id = n => n.replace(/\W/g, '_');
+  // a clip that this recipe does not have is -1, so that one scene can serve several films
+  const all = new Set([...clips.map(id), ...[...src.matchAll(/\bCLIP_(\w+)/g)].map(m => m[1])]), consts = [...all].map(n => `const int CLIP_${n}=${clips.findIndex(c => id(c) === n)};\n`).join(''), solid = /\bvec2\s+map\s*\(\s*vec3\b/.test(src);
+  const p = root.glProgram(g, VERT, '#version 300 es\n' + 'precision highp float;out vec4 frag;\n' + root.GLSL.kit + (solid ? root.GLSL.solid : '') + names + consts + '#line 1\n' + src + TAIL, 'the scene does not compile. Line numbers are those of the scene file:\n');
+  const at = Object.fromEntries(['size', 'px', 'col[0]', 'T', 'Lp', 'phase', 'open', 'at', 'sec', 'len', 'clip', 'step_', 'frame_'].map(n => [n, g.getUniformLocation(p, n)])), cols = (r.colors || []).slice(0, 6).map(rgb); while (cols.length < 6) cols.push([1, 1, 1]);
+  g.useProgram(p); g.uniform2f(at.size, W, H); g.uniform1f(at.px, h / H); g.uniform3fv(at['col[0]'], cols.flat());
+  for (const [n, v] of params) { const u = g.getUniformLocation(p, n); Array.isArray(v) ? g['uniform' + v.length + 'fv'](u, v) : g.uniform1f(u, +v); }
   return s => {
-    g.uniform1f(at('T'), s.T); g.uniform1f(at('Lp'), s.P); g.uniform1f(at('phase'), s.phase); g.uniform1f(at('open'), s.open); g.uniform1f(at('step_'), s.step);
-    g.clearColor(0, 0, 0, 0); g.clear(g.COLOR_BUFFER_BIT); g.drawArrays(g.TRIANGLES, 0, 3); return canvas;
+    g.useProgram(p); g.viewport(0, 0, w, h); g.disable(g.BLEND); g.uniform1i(at.clip, clips.indexOf(s.clip));
+    for (const [n, v] of [['T', s.T], ['Lp', s.P], ['phase', s.phase], ['open', s.open], ['at', s.at], ['sec', s.sec], ['len', s.len], ['step_', s.step], ['frame_', s.frame]]) g.uniform1f(at[n], v ?? 0);
+    // heavy scenes in strips, so that the machine can do other things in between
+    const n = solid ? Math.ceil(w * h / 250000) : 1; g.enable(g.SCISSOR_TEST); for (let i = 0; i < n; i++) { const a = Math.floor(h * i / n), b = Math.floor(h * (i + 1) / n); g.scissor(0, a, w, b - a); g.drawArrays(g.TRIANGLES, 0, 3); if (n > 1) g.flush(); } g.disable(g.SCISSOR_TEST);
   };
+};
+/** The same on a canvas of its own, for a canvas scene that wants a shader for a part: glScene(text, recipe, width, height, pixels to a point) */
+root.glScene = function (src, r, W, H, k) {
+  const canvas = Object.assign(document.createElement('canvas'), { width: Math.round(W * k), height: Math.round(H * k) }), g = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, preserveDrawingBuffer: true });
+  if (!g) throw Error('this Chrome has no WebGL 2'); const f = root.glDraw(g, src, r, W, H, canvas.width, canvas.height); return s => { f(s); return canvas; };
 };
 })(window);
