@@ -83,7 +83,7 @@ Open `films/index.html` to see all films play. The scenes are in [films/scenes](
 
 - A film has a fixed size in pixels, text inside it cannot be translated, and nobody can interact with it.
 - 30 seconds of loop, 5 MB and 1920 x 1088 pixels are what the export tool allows. The format allows more length.
-- Version 1.0 was tested in the iOS simulator, on macOS and in the Android emulator. **It has not been run on real phones yet.** The Android emulator we used cannot decode any video on its video chip, so on Android only the software decoder has been seen at work. Reports are welcome, especially from old ones. On Android `view.readings` has the numbers.
+- Version 1.0 was tested in the iOS simulator, on macOS and in the Android emulator. **It has not been run on real phones yet.** Reports are welcome, especially from old ones. On Android `view.readings` has the numbers.
 
 ## Tests
 

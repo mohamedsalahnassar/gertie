@@ -61,5 +61,5 @@ scroll.setOnScrollChangeListener { _, _, y, _, _ -> header.isActive = y < header
 ## Worth knowing
 
 - `header.readings` tells which decoder is used, how many pictures were skipped and the longest wait. Look at it on the oldest phone you support, in a release build.
-- The emulator shows whether it works, not how fast it is. If its `c2.goldfish` decoder fails, which it did for every video on the Mac this was tested on, `readings.decoder` says `c2.android.avc.decoder` and the processor does the work. Its colours can be slightly off, because it uses the older colour table (bt601) for video.
+- The emulator shows whether it works, not how fast it is. On the emulator image of Android 17 (arm64, December 2026) the decoder `c2.goldfish` fails with every video in an app with `targetSdk = 37`: the system denies it a shared memory. The same app with 36 works. Where a decoder fails, `readings.decoder` says `c2.android.avc.decoder` and the processor does the work. We do not know of a phone that does this, but look at that line when you test yours.
 - Keep the mp4 files uncompressed in the package: `androidResources { noCompress += "mp4" }`.
