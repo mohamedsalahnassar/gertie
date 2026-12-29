@@ -59,3 +59,4 @@ GertieFilmView(film, isActive: !scrolledAway)
 - `gravity` is `.resizeAspectFill` unless you change it.
 - For a layer tree of your own there is `GertiePlayer`, with a `layer`.
 - The simulator shows whether it works, not how fast it is. Measure on the oldest phone you support.
+- The package has a privacy manifest. It collects nothing; `GertieCache` reads the dates of its own files, and that is declared.
