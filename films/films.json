@@ -1,0 +1,190 @@
+{
+ "version": 1,
+ "films": [
+  {
+   "id": "gertie",
+   "name": "gertie",
+   "variant": "",
+   "title": "Gertie",
+   "file": "files/gertie.mp4",
+   "poster": "posters/gertie.png",
+   "bytes": 592304,
+   "sha256": "2145d9e1248a33dd1a913bf57ee50fca6c00dc457c34ef3ba64a5ab260648263",
+   "tag": {
+    "gertie": 1,
+    "fps": 30,
+    "intro": [
+     0,
+     120
+    ],
+    "loop": [
+     120,
+     480
+    ],
+    "color": [
+     0,
+     0,
+     1170,
+     600
+    ],
+    "mask": [
+     0,
+     608,
+     1170,
+     300
+    ],
+    "ink": "light"
+   },
+   "join": 0.07,
+   "step": 1.972
+  },
+  {
+   "id": "koi",
+   "name": "koi",
+   "variant": "",
+   "title": "Koi",
+   "file": "files/koi.mp4",
+   "poster": "posters/koi.png",
+   "bytes": 2710211,
+   "sha256": "f62d0bbf83999aa47a6020d2c228d9177f3b68bb1a4b72ff47886bb936d9bd88",
+   "tag": {
+    "gertie": 1,
+    "fps": 30,
+    "intro": [
+     0,
+     90
+    ],
+    "loop": [
+     90,
+     570
+    ],
+    "color": [
+     0,
+     0,
+     1170,
+     600
+    ],
+    "mask": [
+     0,
+     608,
+     1170,
+     300
+    ],
+    "ink": "light"
+   },
+   "join": 3.268,
+   "step": 5.202
+  },
+  {
+   "id": "rain-evening",
+   "name": "rain",
+   "variant": "evening",
+   "title": "Rain on the window, evening",
+   "file": "files/rain-evening.mp4",
+   "poster": "posters/rain-evening.png",
+   "bytes": 2143231,
+   "sha256": "7041782adb1f567d63ff77cca56baa28beb9ce1d1f5496c3b3d7a46f9aa3d244",
+   "tag": {
+    "gertie": 1,
+    "fps": 30,
+    "intro": [
+     0,
+     120
+    ],
+    "loop": [
+     120,
+     720
+    ],
+    "color": [
+     0,
+     0,
+     1170,
+     600
+    ],
+    "mask": [
+     0,
+     608,
+     1170,
+     300
+    ],
+    "ink": "light"
+   },
+   "join": 0.315,
+   "step": 0.404
+  },
+  {
+   "id": "rain-dawn",
+   "name": "rain",
+   "variant": "dawn",
+   "title": "Rain, dawn",
+   "file": "files/rain-dawn.mp4",
+   "poster": "posters/rain-dawn.png",
+   "bytes": 2147351,
+   "sha256": "d444373b98cdd2303ee055cd9a7aaa829f998e1c0b22b6da3a5fa1ec58d0aca4",
+   "tag": {
+    "gertie": 1,
+    "fps": 30,
+    "intro": [
+     0,
+     120
+    ],
+    "loop": [
+     120,
+     720
+    ],
+    "color": [
+     0,
+     0,
+     1170,
+     600
+    ],
+    "mask": [
+     0,
+     608,
+     1170,
+     300
+    ],
+    "ink": "light"
+   },
+   "join": 0.343,
+   "step": 0.492
+  },
+  {
+   "id": "glass",
+   "name": "glass",
+   "variant": "",
+   "title": "Rolling lenses",
+   "file": "files/glass.mp4",
+   "poster": "posters/glass.png",
+   "bytes": 1330295,
+   "sha256": "1fbfcce2d906103b0ec90639378f7b0ac3780bdb9156720c949dcd94e7ada15a",
+   "tag": {
+    "gertie": 1,
+    "fps": 30,
+    "intro": [
+     0,
+     90
+    ],
+    "loop": [
+     90,
+     450
+    ],
+    "color": [
+     0,
+     0,
+     1074,
+     600
+    ],
+    "mask": [
+     0,
+     608,
+     1074,
+     300
+    ],
+    "ink": "light"
+   },
+   "join": 2.699,
+   "step": 2.84
+  }
+ ]
+}

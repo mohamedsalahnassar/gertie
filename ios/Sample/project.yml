@@ -1,0 +1,25 @@
+# makes GertieSample.xcodeproj: xcodegen generate
+name: GertieSample
+options: { bundleIdPrefix: dev.gertie, deploymentTarget: { iOS: "16.0" } }
+packages: { Gertie: { path: ../.. } }
+targets:
+  GertieSample:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      # the examples of the repository, and the files the tests use
+      - { path: ../../films/files, type: folder, buildPhase: resources, name: Examples }
+      - { path: ../Tests/GertieTests/Films, type: folder, buildPhase: resources, name: Broken }
+    dependencies: [{ package: Gertie }]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.gertie.sample
+        GENERATE_INFOPLIST_FILE: true
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
+        INFOPLIST_KEY_CFBundleDisplayName: Gertie
+        INFOPLIST_KEY_UISupportedInterfaceOrientations: UIInterfaceOrientationPortrait
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: 1
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"

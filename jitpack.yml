@@ -1,0 +1,5 @@
+# lets apps take the Android library from jitpack.io
+jdk:
+  - openjdk21
+install:
+  - cd android && ./gradlew :gertie:publishToMavenLocal

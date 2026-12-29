@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Films</title><style>
+*{box-sizing:border-box;margin:0}:root{color-scheme:light dark;--bg:#E9ECF0;--ink:#15191F;--sub:#555E6B;--line:#C4CAD3;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}@media(prefers-color-scheme:dark){:root{--bg:#121519;--ink:#EDF0F4;--sub:#9BA4B0;--line:#353B45}}
+body{background:var(--bg);color:var(--ink);padding:24px 20px 60px}main{max-width:1080px;margin:0 auto;display:grid;grid-template-columns:390px minmax(0,1fr);gap:28px 40px;align-items:start}#see{position:sticky;top:20px;min-width:0}
+#app{position:relative;width:390px;max-width:100%;overflow:hidden;border-radius:18px;background:#181818}#app[data-b=white]{background:#fff}#app[data-b=blue]{background:linear-gradient(#123A7A,#4C86E0)}#app[data-b=plum]{background:linear-gradient(120deg,#5B2A86,#E07A5F)}
+#app .film{position:relative;width:100%}#app canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s ease-out}#app .rows{padding:14px 16px 20px;display:grid;gap:10px}#app .rows i{display:block;height:44px;border-radius:10px;background:rgba(128,134,146,.28)}
+button{font:inherit;font-size:14px;color:var(--ink);min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:none;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:focus-visible{outline:2px solid #4D8DFF;outline-offset:2px}
+.set{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}#say{font-size:14px;line-height:1.5;margin-top:14px;min-height:64px;color:var(--sub)}#say b{color:var(--ink);font-weight:600}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:20px 16px}#list .p{display:block;width:100%;height:auto;padding:0;border:0;background:#181818;border-radius:10px;overflow:hidden}#list .p[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px;background:#181818}#list img{display:block;width:100%;aspect-ratio:1.95;object-fit:contain}#list h2{font-size:15px;font-weight:600;margin:8px 0 6px}.v{display:flex;flex-wrap:wrap;gap:4px}.v button{min-height:30px;padding:0 9px;font-size:13px}
+@media(max-width:840px){main{grid-template-columns:minmax(0,1fr)}#see{position:static}}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="solid" color-interpolation-filters="sRGB"><feColorMatrix type="luminanceToAlpha"/></filter></svg>
+<main><div id="see"><div id="app" data-b="dark"><div class="film"></div><div class="rows"><i></i><i></i><i></i></div></div><div class="set" id="bg" role="group" aria-label="What lies behind the film"><button data-v="dark">Dark</button><button data-v="white">White</button><button data-v="blue">Blue</button><button data-v="plum">Plum</button><button id="again">Play from the start</button></div><p id="say" role="status"></p></div><div id="list"></div></main>
+<script>
+const FILMS = [{"id":"gertie","name":"gertie","variant":"","title":"Gertie","file":"files/gertie.mp4","poster":"posters/gertie.png","bytes":592304,"sha256":"2145d9e1248a33dd1a913bf57ee50fca6c00dc457c34ef3ba64a5ab260648263","tag":{"gertie":1,"fps":30,"intro":[0,120],"loop":[120,480],"color":[0,0,1170,600],"mask":[0,608,1170,300],"ink":"light"},"join":0.07,"step":1.972},{"id":"koi","name":"koi","variant":"","title":"Koi","file":"files/koi.mp4","poster":"posters/koi.png","bytes":2710211,"sha256":"f62d0bbf83999aa47a6020d2c228d9177f3b68bb1a4b72ff47886bb936d9bd88","tag":{"gertie":1,"fps":30,"intro":[0,90],"loop":[90,570],"color":[0,0,1170,600],"mask":[0,608,1170,300],"ink":"light"},"join":3.268,"step":5.202},{"id":"rain-evening","name":"rain","variant":"evening","title":"Rain on the window, evening","file":"files/rain-evening.mp4","poster":"posters/rain-evening.png","bytes":2143231,"sha256":"7041782adb1f567d63ff77cca56baa28beb9ce1d1f5496c3b3d7a46f9aa3d244","tag":{"gertie":1,"fps":30,"intro":[0,120],"loop":[120,720],"color":[0,0,1170,600],"mask":[0,608,1170,300],"ink":"light"},"join":0.315,"step":0.404},{"id":"rain-dawn","name":"rain","variant":"dawn","title":"Rain, dawn","file":"files/rain-dawn.mp4","poster":"posters/rain-dawn.png","bytes":2147351,"sha256":"d444373b98cdd2303ee055cd9a7aaa829f998e1c0b22b6da3a5fa1ec58d0aca4","tag":{"gertie":1,"fps":30,"intro":[0,120],"loop":[120,720],"color":[0,0,1170,600],"mask":[0,608,1170,300],"ink":"light"},"join":0.343,"step":0.492},{"id":"glass","name":"glass","variant":"","title":"Rolling lenses","file":"files/glass.mp4","poster":"posters/glass.png","bytes":1330295,"sha256":"1fbfcce2d906103b0ec90639378f7b0ac3780bdb9156720c949dcd94e7ada15a","tag":{"gertie":1,"fps":30,"intro":[0,90],"loop":[90,450],"color":[0,0,1074,600],"mask":[0,608,1074,300],"ink":"light"},"join":2.699,"step":2.84}];
+// The ranges and rectangles come from the list, which the export tool took out of the files themselves.
+// A page like this does what the phone libraries do, only less exactly.
+const $ = (q, e = document) => e.querySelector(q), $$ = q => [...document.querySelectorAll(q)], calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+let now = null, turn = 0, last = null; window.painted = 0; window.rounds = 0;
+function Film(h) {
+  const t = h.tag, [cx, cy, w, ht] = t.color, m = t.mask, c = document.createElement('canvas'); c.width = w; c.height = ht; const x = c.getContext('2d');
+  const video = () => { const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = h.file; return v; }, a = video(), b = video();
+  const start = (t.intro || t.loop)[0] / t.fps + .001, from = t.loop && t.loop[0] / t.fps + .001, rest = t.loop ? from : (t.intro[1] - 1) / t.fps + .001; let live = true, on = a;
+  const paint = v => {
+    x.globalCompositeOperation = 'copy';
+    if (m) { x.filter = 'url(#solid)'; x.drawImage(v, m[0], m[1] + .5, m[2], m[3] - 1, 0, 0, w, ht); x.filter = 'none'; x.globalCompositeOperation = 'source-in'; }
+    x.drawImage(v, cx, cy, w, ht, 0, 0, w, ht); window.painted++;
+  };
+  const follow = v => { const f = () => { if (live && v === on) { paint(v); if (!v.ended) v.requestVideoFrameCallback(f); } }; v.requestVideoFrameCallback(f); };
+  // two players take turns, the second already waits at the first picture of the loop
+  if (t.loop) { const pass = (p, q) => p.onended = () => { if (!live) return; on = q; follow(q); q.play(); p.currentTime = from; window.rounds++; }; pass(a, b); pass(b, a); }
+  const seek = (v, s) => new Promise(y => { v.onseeked = y; v.currentTime = s; });
+  return {
+    c, stop() { live = false; for (const v of [a, b]) { v.pause(); v.removeAttribute('src'); v.load(); } },
+    go: () => new Promise((y, n) => { a.onerror = () => n(Error('this browser cannot play it')); a.onloadeddata = async () => { a.onloadeddata = null; if (t.loop) b.currentTime = from; await seek(a, calm ? rest : start); paint(a); y(); if (!calm) { follow(a); a.play(); } }; }),
+  };
+}
+const span = (r, f) => `frames ${r[0]} to ${r[1]} (${+((r[1] - r[0]) / f).toFixed(1)} s)`;
+async function show(h) {
+  last = h; const me = ++turn, f = Film(h);
+  for (const b of $$('#list [data-id]')) b.setAttribute('aria-pressed', b.dataset.id === h.id);
+  for (const p of $$('#list .p')) p.setAttribute('aria-pressed', p.dataset.name === h.name);
+  try { await f.go(); } catch (e) { if (me === turn) $('#say').textContent = h.title + ': ' + e.message; f.stop(); return; }
+  if (me !== turn) { f.stop(); return; }
+  const box = $('.film'); box.style.aspectRatio = h.tag.color[2] + '/' + h.tag.color[3]; f.c.style.opacity = 0; box.append(f.c); f.c.getBoundingClientRect(); f.c.style.opacity = 1;
+  const old = now; now = f; if (old) { old.c.style.opacity = 0; setTimeout(() => { old.stop(); old.c.remove(); }, 420); }
+  window.shown = h.id; const t = h.tag, b = document.createElement('b'); b.textContent = h.title;
+  $('#say').replaceChildren(b, document.createElement('br'), (h.bytes / 1e6).toFixed(1) + ' MB. ' + (t.intro ? 'Once: ' + span(t.intro, t.fps) + '. ' : '') + (t.loop ? 'Again and again: ' + span(t.loop, t.fps) + '.' : 'Then it stays on the last picture.'));
+}
+const by = new Map(); for (const h of FILMS) by.set(h.name, [...(by.get(h.name) || []), h]);
+for (const [name, a] of by) {
+  const d = document.createElement('div'), p = document.createElement('button'), t = document.createElement('h2'), i = document.createElement('img'); i.alt = ''; i.loading = 'lazy'; i.src = a[0].poster;
+  p.className = 'p'; p.dataset.name = name; p.setAttribute('aria-label', a[0].title); p.append(i); p.onclick = () => show(a[0]); t.textContent = a[0].title; d.append(p, t);
+  if (a.length > 1) { const v = document.createElement('div'); v.className = 'v'; for (const h of a) { const b = document.createElement('button'); b.dataset.id = h.id; b.textContent = h.variant || 'first'; b.onclick = () => show(h); v.append(b); } d.append(v); }
+  $('#list').append(d);
+}
+for (const b of $$('#bg [data-v]')) b.onclick = () => { $('#app').dataset.b = b.dataset.v; for (const q of $$('#bg [data-v]')) q.setAttribute('aria-pressed', q === b); };
+$('#bg [data-v]').click(); $('#again').onclick = () => last && show(last);
+if (FILMS.length) show(FILMS[0]); else $('#say').textContent = 'No films yet.';
+</script></body></html>

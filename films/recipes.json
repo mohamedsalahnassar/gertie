@@ -1,0 +1,33 @@
+{
+  "defaults": { "size": [390, 200], "scale": 3 },
+  "films": {
+    "gertie": {
+      "title": "Gertie",
+      "note": "A figure with nothing around it. She stands on whatever the app shows",
+      "scene": "gertie", "seeThrough": true, "opening": 4, "loop": 12,
+      "colors": ["#3F9E8C", "#CFE8D8", "#2C7568", "#2F8475", "#12332E"]
+    },
+    "koi": {
+      "title": "Koi",
+      "note": "The app's own background is the pond. Half-clear shadows",
+      "scene": "koi", "seeThrough": true, "opening": 3, "loop": 16,
+      "colors": ["#FFF6EA", "#EE5A24", "#2B2626", "#FFD9BC", "#0A2A33"], "params": { "fish": 4 }
+    },
+    "rain": {
+      "title": "Rain on the window",
+      "note": "A header that fades out into the app",
+      "scene": "rain", "opening": 4, "loop": 20, "fade": { "from": 138, "to": 198 },
+      "colors": ["#070B18", "#16243F", "#FFB454", "#FF5D5D", "#58C7FF", "#FFE9C2"], "params": { "rain": 0.6, "fog": 0.45 },
+      "variants": {
+        "evening": {},
+        "dawn": { "title": "Rain, dawn", "colors": ["#3B4A6B", "#D98E73", "#FFD08A", "#FFF1D6", "#F28F8F", "#FFFFFF"], "params": { "rain": 0.25, "fog": 0.6 } }
+      }
+    },
+    "glass": {
+      "title": "Rolling lenses",
+      "note": "Solid to every edge, for a card. No fade",
+      "scene": "glass", "size": [358, 200], "opening": 3, "loop": 12, "fade": false,
+      "colors": ["#F4EFE6", "#E4572E", "#17325C", "#F3A712", "#7FB7BE"], "params": { "waves": 46, "bend": 0.55 }
+    }
+  }
+}
